@@ -59,6 +59,7 @@ Todo el contenido sigue la estructura y notación de:
 │   ├── references.bib            # Bibliografía (BibTeX)
 │   └── data/                     # Datos de los ejemplos
 ├── R-packages/                   # BioEstatR, necesario para el render en CI
+├── tools/pdf/                    # Genera los PDF de los 6 temas a partir de la web
 ├── .github/workflows/            # publish.yml — publicación automática
 ├── .gitignore
 ├── README.md
@@ -67,7 +68,8 @@ Todo el contenido sigue la estructura y notación de:
 
 La publicación en **gh-pages** la hace
 [.github/workflows/publish.yml](.github/workflows/publish.yml) en cada push a
-`main`: renderiza el sitio con Quarto y lo sube a la rama `gh-pages`.
+`main`: renderiza el sitio con Quarto, genera un PDF por tema y lo sube todo a la
+rama `gh-pages`. Los PDF no se editan ni se guardan en `main`.
 
 ---
 

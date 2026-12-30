@@ -15,6 +15,7 @@ on:
     paths:
       - 'slides/**'
       - 'R-packages/**'
+      - 'tools/pdf/**'
       - '.github/workflows/publish.yml'
   # Permite lanzarlo a mano desde la pestana Actions.
   workflow_dispatch:
@@ -138,6 +139,21 @@ jobs:
         working-directory: slides
         run: quarto render
 
+      # ------------------------------------------------------------------ PDF
+      # Un PDF por tema, impreso con Chromium desde los HTML recien generados:
+      # asi los PDF de la web coinciden siempre con las diapositivas.
+      # fonts-inter es la letra del tema; sin ella cambiaria la maquetacion.
+      - name: Install PDF tools
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            fonts-inter fonts-liberation fonts-dejavu-core fonts-noto-color-emoji
+          python3 -m venv "$RUNNER_TEMP/pdf"
+          "$RUNNER_TEMP/pdf/bin/pip" install -q -r tools/pdf/requirements.txt
+          "$RUNNER_TEMP/pdf/bin/playwright" install --with-deps chromium
+
+      - name: Build one PDF per topic
+        run: '"$RUNNER_TEMP/pdf/bin/python" tools/pdf/make_pdfs.py slides/_site'
+
       # Comprobacion de integridad: si el render no produce los HTML de los
       # temas, publicariamos un sitio incompleto. Mejor fallar aqui.
       - name: Sanity check the build
@@ -167,8 +183,18 @@ jobs:
           echo "Build completo: los 10 HTML estan presentes."
           du -sh _site
 
+      # Permite revisar los PDF de una ejecucion sin publicarlos.
+      - name: Keep PDFs as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf-temas
+          path: slides/_site/pdf/
+          retention-days: 7
+
       # ---------------------------------------------------------------- deploy
+      # Solo main publica: desde otra rama el workflow construye y comprueba.
       - name: Publish to gh-pages
+        if: github.ref == 'refs/heads/main'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

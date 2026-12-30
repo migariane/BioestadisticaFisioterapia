@@ -1,8 +1,5 @@
 project:
   type: website
-  # PDF de los temas enlazados desde index.qmd: se copian tal cual a _site/pdf/.
-  resources:
-    - "pdf/*.pdf"
   render:
     - index.qmd
     - T01_I_Descriptiva.qmd
