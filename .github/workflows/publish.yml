@@ -154,6 +154,15 @@ jobs:
               missing=1
             fi
           done
+          # PDF de los 6 temas que enlaza index.html.
+          for f in Tema1_Estadistica_Descriptiva Tema2_Probabilidad \
+                   Tema3_Estimacion_IC Tema4_Contraste_Hipotesis \
+                   Tema5_Chi_Cuadrado Tema6_Regresion_Correlacion; do
+            if [ ! -f "_site/pdf/${f}.pdf" ]; then
+              echo "::error::Falta _site/pdf/${f}.pdf en el build"
+              missing=1
+            fi
+          done
           [ "$missing" -eq 0 ] || exit 1
           echo "Build completo: los 10 HTML estan presentes."
           du -sh _site

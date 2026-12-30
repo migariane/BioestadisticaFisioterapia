@@ -63,6 +63,21 @@ Cada tema incluye: fundamentos teóricos con desarrollo matemático, aplicación
 
 ---
 
+## Descarga los temas en PDF
+
+Un PDF por tema, con todas las diapositivas y un anexo con el código R.
+
+| # | Tema | Descarga |
+|:--:|------|:--------:|
+| **01** | Estadística Descriptiva (Partes I y II) | [Descargar PDF](pdf/Tema1_Estadistica_Descriptiva.pdf){download="Tema1_Estadistica_Descriptiva.pdf"} |
+| **02** | Probabilidad y Variables Aleatorias (Partes I y II) | [Descargar PDF](pdf/Tema2_Probabilidad.pdf){download="Tema2_Probabilidad.pdf"} |
+| **03** | Estimación e Intervalos de Confianza | [Descargar PDF](pdf/Tema3_Estimacion_IC.pdf){download="Tema3_Estimacion_IC.pdf"} |
+| **04** | Contraste de Hipótesis (Partes I y II) | [Descargar PDF](pdf/Tema4_Contraste_Hipotesis.pdf){download="Tema4_Contraste_Hipotesis.pdf"} |
+| **05** | Datos Cualitativos — χ² | [Descargar PDF](pdf/Tema5_Chi_Cuadrado.pdf){download="Tema5_Chi_Cuadrado.pdf"} |
+| **06** | Regresión y Correlación | [Descargar PDF](pdf/Tema6_Regresion_Correlacion.pdf){download="Tema6_Regresion_Correlacion.pdf"} |
+
+---
+
 ## Recursos del Curso
 
 | Recurso | Descripción | Enlace |
