@@ -1435,6 +1435,13 @@
     "text": "Contenido del Curso\n\n\n\n\n\n\nNota\n\n\nCada tema incluye: fundamentos teóricos con desarrollo matemático, aplicación clínica en fisioterapia, ejemplos numéricos paso a paso, y práctica guiada con R + BioEstatR.\n\n\n\n\n\n\n#\nTema\nContenido principal\nRef. libro\nEnlace\n\n\n\n\n01\nEstadística Descriptiva (I)\nTipos de datos, tablas, organización, resumen, visualización\nSem. 1\n→ T01-I\n\n\n01\nEstadística Descriptiva (II)\nMedidas de posición, dispersión, forma, aplicación práctica\nSem. 2\n→ T01-II\n\n\n02\nProbabilidad y VA (I)\nKolmogorov, Bayes, VPP/VPN, variables aleatorias discretas y continuas\nSem. 3\n→ T02-I\n\n\n02\nProbabilidad y VA (II)\nDistribuciones Normal, Binomial, Poisson, t, χ², F, TCL, aproximaciones\nSem. 4–5\n→ T02-II\n\n\n03\nEstimación e Intervalos de Confianza\nTCL, IC para media y proporción, Wilson, tamaño muestral\nSem. 6\n→ T03\n\n\n04\nContraste de Hipótesis (I)\nNHST, error tipo I/II, normalidad, tests para una muestra\nSem. 7\n→ T04-I\n\n\n04\nContraste de Hipótesis (II)\nTests dos muestras, no paramétricos, McNemar, potencia, d de Cohen\nSem. 8\n→ T04-II\n\n\n05\nDatos Cualitativos — χ²\nTablas de contingencia, OR, RR, DR, NNT, Mantel-Haenszel, Fisher\nSem. 9–10\n→ T05\n\n\n06\nRegresión y Correlación\nPearson/Spearman, MCO, R², predicción, Anscombe, diagnóstico\nSem. 11–12\n→ T06"
   },
   {
+    "objectID": "index.html#descarga-los-temas-en-pdf",
+    "href": "index.html#descarga-los-temas-en-pdf",
+    "title": "Bioestadística para Fisioterapia",
+    "section": "Descarga los temas en PDF",
+    "text": "Descarga los temas en PDF\nUn PDF por tema, con todas las diapositivas y un anexo con el código R.\n\n\n\n#\nTema\nDescarga\n\n\n\n\n01\nEstadística Descriptiva (Partes I y II)\nDescargar PDF\n\n\n02\nProbabilidad y Variables Aleatorias (Partes I y II)\nDescargar PDF\n\n\n03\nEstimación e Intervalos de Confianza\nDescargar PDF\n\n\n04\nContraste de Hipótesis (Partes I y II)\nDescargar PDF\n\n\n05\nDatos Cualitativos — χ²\nDescargar PDF\n\n\n06\nRegresión y Correlación\nDescargar PDF"
+  },
+  {
     "objectID": "index.html#recursos-del-curso",
     "href": "index.html#recursos-del-curso",
     "title": "Bioestadística para Fisioterapia",

@@ -356,7 +356,7 @@
 <p>Calcula el área <strong>desde <span class="math inline">\(k\)</span> hasta <span class="math inline">\(+\infty\)</span></strong></p>
 </div></div>
 <p><strong>Equivalencia fundamental:</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n<-10; p<-0.5; k<-3&quot;,&quot;# Estas dos expresiones son EXACTAMENTE IGUALES:&quot;,&quot;pbinom(k, n, p, lower.tail=FALSE)  # P(X > 3)&quot;,&quot;1 - pbinom(k, n, p)                # 1 - P(X ≤ 3)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="dv">10</span>; p<span class="ot">&lt;-</span><span class="fl">0.5</span>; k<span class="ot">&lt;-</span><span class="dv">3</span></span>
@@ -380,7 +380,7 @@
 <div class="columns">
 <div class="column" style="width:50%;">
 <p><strong>Variables continuas (Normal, t, χ², F):</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# P(X > 1.96) es IDÉNTICO a:&quot;,&quot;pnorm(1.96, lower.tail=FALSE)&quot;,&quot;1 - pnorm(1.96)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># P(X &gt; 1.96) es IDÉNTICO a:</span></span>
@@ -399,7 +399,7 @@
 </div>
 </div><div class="column" style="width:50%;">
 <p><strong>Variables discretas (Binomial, Poisson):</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# ¡CUIDADO! P(X > 3) ≠ P(X ≥ 3)&quot;,&quot;pbinom(3, 10, 0.5, lower.tail=FALSE)  # P(X > 3) = P(X ≥ 4)&quot;,&quot;1 - pbinom(4-1, 10, 0.5)              # P(X ≥ 4) = 1 - P(X ≤ 3)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># ¡CUIDADO! P(X &gt; 3) ≠ P(X ≥ 3)</span></span>
@@ -484,7 +484,7 @@
 <p><strong>Carl Friedrich Gauss (1777–1855)</strong> introdujo esta distribución estudiando errores de medición astronómica. Originalmente llamada <strong>“campana de Gauss”</strong>, hoy es la distribución más importante en estadística.</p>
 <p><strong>¿Por qué es tan ubicua?</strong> Por el <strong>Teorema Central del Límite</strong>: la suma de muchas variables independientes tiende a una Normal, sin importar su distribución original. Por eso aparece en biología, medicina, economía, física…</p>
 </div><div class="column" style="width:55%;">
-<div class="cell">
+<div class="cell" data-original.code="[&quot;curve(dnorm(x, 0, 1), -4, 4, lwd=3, col=&quot;steelblue&quot;,&quot;,&quot;      main=expression(paste(&quot;Distribución Normal &quot;, N(mu, sigma^2))),&quot;,&quot;      xlab=&quot;x&quot;, ylab=expression(f(x)))&quot;,&quot;# μ ± σ (68%)&quot;,&quot;x1<-seq(-1,1,0.01); polygon(c(x1,rev(x1)),c(dnorm(x1),rep(0,length(x1))),col=rgb(0,0,1,0.2),border=NA)&quot;,&quot;# μ ± 2σ (95%)&quot;,&quot;x2<-seq(-2,2,0.01); polygon(c(x2,rev(x2)),c(dnorm(x2),rep(0,length(x2))),col=rgb(0,0,1,0.1),border=NA)&quot;,&quot;abline(v=c(-2,-1,0,1,2), lty=c(3,2,1,2,3), col=c(&quot;grey&quot;,&quot;grey&quot;,&quot;coral&quot;,&quot;grey&quot;,&quot;grey&quot;))&quot;,&quot;text(0, 0.25, &quot;68%&quot;, cex=1.2); text(0, 0.05, &quot;95%&quot;, cex=1.2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x, <span class="dv">0</span>, <span class="dv">1</span>), <span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">col=</span><span class="st">"steelblue"</span>,</span>
@@ -534,7 +534,7 @@
 <section id="visualización-de-la-distribución-normal" class="slide level2 center">
 <h2>Visualización de la distribución Normal</h2>
 <p><strong>Efecto de cambiar <span class="math inline">\(\mu\)</span> y <span class="math inline">\(\sigma\)</span> en la forma de la campana:</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(1,2), mar=c(4,4,3,1))&quot;,&quot;# Cambiar μ&quot;,&quot;curve(dnorm(x, 0, 1), -5, 8, lwd=3, col=&quot;steelblue&quot;, ylab=&quot;Densidad&quot;,&quot;,&quot;      main=expression(paste(&quot;Cambiando &quot;, mu, &quot; (&quot;, sigma, &quot;=1)&quot;)), xlab=&quot;x&quot;)&quot;,&quot;curve(dnorm(x, 2, 1), -5, 8, lwd=3, col=&quot;seagreen&quot;, add=TRUE)&quot;,&quot;curve(dnorm(x, 4, 1), -5, 8, lwd=3, col=&quot;darkgreen&quot;, add=TRUE)&quot;,&quot;abline(v=c(0,2,4), lty=2, col=c(&quot;steelblue&quot;,&quot;seagreen&quot;,&quot;darkgreen&quot;))&quot;,&quot;legend(&quot;topright&quot;, c(expression(mu==0),expression(mu==2),expression(mu==4)),&quot;,&quot;       col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;darkgreen&quot;), lwd=3, bty=&quot;n&quot;)&quot;,&quot;# Cambiar σ&quot;,&quot;curve(dnorm(x, 0, 0.5), -5, 5, lwd=3, col=&quot;steelblue&quot;, ylab=&quot;&quot;,&quot;,&quot;      main=expression(paste(&quot;Cambiando &quot;, sigma, &quot; (&quot;, mu, &quot;=0)&quot;)), xlab=&quot;x&quot;)&quot;,&quot;curve(dnorm(x, 0, 1), -5, 5, lwd=3, col=&quot;seagreen&quot;, add=TRUE)&quot;,&quot;curve(dnorm(x, 0, 2), -5, 5, lwd=3, col=&quot;darkgreen&quot;, add=TRUE)&quot;,&quot;legend(&quot;topright&quot;, c(expression(sigma==0.5),expression(sigma==1),expression(sigma==2)),&quot;,&quot;       col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;darkgreen&quot;), lwd=3, bty=&quot;n&quot;)&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -647,7 +647,7 @@
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;Paciente D: z =&quot;, round((150-120)/15,1),&quot;,&quot;    &quot;→ P(Z > 2) =&quot;, round(pnorm(2, lower.tail=FALSE),4),&quot;,&quot;    &quot;\nPaciente E: z =&quot;, round((90-120)/15,1),&quot;,&quot;    &quot;→ P(Z < -2) =&quot;, round(pnorm(-2),4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Paciente D: z ="</span>, <span class="fu">round</span>((<span class="dv">150-120</span>)<span class="sc">/</span><span class="dv">15</span>,<span class="dv">1</span>),</span>
@@ -732,7 +732,7 @@ Paciente E: z = -2 → P(Z &lt; -2) = 0.0228</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;glucemias <- c(90, 100, 120, 140)&quot;,&quot;z_gluc <- (glucemias - 100) / 10&quot;,&quot;cat(&quot;Z-scores glucemia:&quot;, round(z_gluc, 2),&quot;,&quot;    &quot;\nP(Z > 4) =&quot;, round(pnorm(4, lower.tail=FALSE), 6))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a>glucemias <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">100</span>, <span class="dv">120</span>, <span class="dv">140</span>)</span>
@@ -750,7 +750,7 @@ P(Z &gt; 4) = 3.2e-05</code></pre>
 <h2>Estandarización y cálculo de probabilidades</h2>
 <p><strong>La clave práctica:</strong> Para calcular cualquier probabilidad Normal, convertimos a Z y usamos <span class="math inline">\(N(0,1)\)</span>:</p>
 <p><span class="math display">\[P(X \leq x) = P\left(Z \leq \frac{x - \mu}{\sigma}\right) = \Phi\left(\frac{x - \mu}{\sigma}\right)\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;mu <- 30; sigma <- 8; x_obs <- 22&quot;,&quot;z_obs <- (x_obs - mu) / sigma&quot;,&quot;&quot;,&quot;par(mfrow=c(1,2), mar=c(4,4,3,1))&quot;,&quot;# Escala original X ~ N(30, 8²)&quot;,&quot;curve(dnorm(x, mu, sigma), mu-24, mu+24, lwd=3, col=&quot;steelblue&quot;,&quot;,&quot;      main=expression(paste(&quot;Original: X ~ N(30, &quot;, 8^2, &quot;)&quot;)),&quot;,&quot;      xlab=&quot;Fuerza (kg)&quot;, ylab=&quot;f(x)&quot;)&quot;,&quot;abline(v=x_obs, col=&quot;darkgreen&quot;, lwd=2); text(x_obs, 0.04, &quot;x=22&quot;, col=&quot;darkgreen&quot;, pos=4)&quot;,&quot;&quot;,&quot;# Escala estandarizada Z ~ N(0,1)&quot;,&quot;curve(dnorm(x), -4, 4, lwd=3, col=&quot;seagreen&quot;,&quot;,&quot;      main=&quot;Estandarizada: Z ~ N(0,1)&quot;,&quot;,&quot;      xlab=&quot;Z&quot;, ylab=expression(phi(z)))&quot;,&quot;abline(v=z_obs, col=&quot;darkgreen&quot;, lwd=2); text(z_obs, 0.3, paste0(&quot;z=&quot;,z_obs), col=&quot;darkgreen&quot;, pos=4)&quot;,&quot;par(mfrow=c(1,1))&quot;,&quot;&quot;,&quot;cat(&quot;X =&quot;, x_obs, &quot;kg → Z =&quot;, round(z_obs,2),&quot;,&quot;    &quot; P(X <&quot;, x_obs,&quot;) = P(Z <&quot;, round(z_obs,2),&quot;) =&quot;,&quot;,&quot;    round(pnorm(x_obs, mu, sigma), 4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">30</span>; sigma <span class="ot">&lt;-</span> <span class="dv">8</span>; x_obs <span class="ot">&lt;-</span> <span class="dv">22</span></span>
@@ -792,7 +792,7 @@ P(Z &gt; 4) = 3.2e-05</code></pre>
 </section>
 <section id="normal-fuerza-de-prensión-manual" class="slide level2 center">
 <h2>Normal — Fuerza de prensión manual</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;mu <- 30; sigma <- 8&quot;,&quot;curve(dnorm(x, mu, sigma), mu-24, mu+24, col=&quot;steelblue&quot;, lwd=3,&quot;,&quot;      main=&quot;Fuerza de Prensión Manual — N(30, 8²) kg&quot;,&quot;,&quot;      xlab=&quot;Kilogramos&quot;, ylab=&quot;Densidad&quot;, cex.lab=1.2)&quot;,&quot;abline(v=c(mu-2*sigma, mu-sigma, mu, mu+sigma, mu+2*sigma),&quot;,&quot;       lty=c(3,3,2,3,3), lwd=c(1,1,2,1,1), col=c(&quot;grey&quot;,&quot;grey&quot;,&quot;coral&quot;,&quot;grey&quot;,&quot;grey&quot;))&quot;,&quot;text(mu, 0.052, &quot;μ=30&quot;, col=&quot;darkgreen&quot;, font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">30</span>; sigma <span class="ot">&lt;-</span> <span class="dv">8</span></span>
@@ -812,7 +812,7 @@ P(Z &gt; 4) = 3.2e-05</code></pre>
 </div>
 </div>
 <p><span class="math display">\[P(X &lt; 22) = P\left(Z &lt; \frac{22-30}{8}\right) = P(Z &lt; -1) = 0.159\]</span> <span class="math display">\[P(22 &lt; X &lt; 38) = P(-1 &lt; Z &lt; 1) = 0.683\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;P(X<22) =&quot;, round(pnorm(22, mu, sigma),3),&quot;,&quot;    &quot;\nP(22<X<38) =&quot;, round(pnorm(38,mu,sigma)-pnorm(22,mu,sigma),3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"P(X&lt;22) ="</span>, <span class="fu">round</span>(<span class="fu">pnorm</span>(<span class="dv">22</span>, mu, sigma),<span class="dv">3</span>),</span>
@@ -863,7 +863,7 @@ P(22&lt;X&lt;38) = 0.683</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;curve(dnorm(x), -4, 4, col=&quot;steelblue&quot;, lwd=2,&quot;,&quot;      main=&quot;Z = ±1.96 deja 95% central&quot;,&quot;,&quot;      xlab=&quot;z&quot;, ylab=expression(varphi(z)))&quot;,&quot;abline(v=c(-1.96, 1.96), col=&quot;darkgreen&quot;, lty=2, lwd=2)&quot;,&quot;xr <- seq(1.96, 4, 0.01); yr <- dnorm(xr)&quot;,&quot;polygon(c(xr, rev(xr)), c(yr, rep(0,length(yr))), col=rgb(0,0.5,0.3,0.2), border=NA)&quot;,&quot;xl <- seq(-4, -1.96, 0.01); yl <- dnorm(xl)&quot;,&quot;polygon(c(xl, rev(xl)), c(yl, rep(0,length(yl))), col=rgb(0,0.5,0.3,0.2), border=NA)&quot;,&quot;text(c(-2.5, 0, 2.5), c(0.03, 0.25, 0.03), c(&quot;2.5%&quot;,&quot;95%&quot;,&quot;2.5%&quot;), font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">col=</span><span class="st">"steelblue"</span>, <span class="at">lwd=</span><span class="dv">2</span>,</span>
@@ -884,7 +884,7 @@ P(22&lt;X&lt;38) = 0.683</code></pre>
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;Z para IC 95%:&quot;, round(qnorm(0.975), 3),&quot;,&quot;    &quot;\nZ para IC 99%:&quot;, round(qnorm(0.995), 3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Z para IC 95%:"</span>, <span class="fu">round</span>(<span class="fu">qnorm</span>(<span class="fl">0.975</span>), <span class="dv">3</span>),</span>
@@ -951,7 +951,7 @@ Z para IC 99%: 2.576</code></pre>
 </section>
 <section id="binomial-ejemplo-clínico-con-r" class="slide level2 center">
 <h2>Binomial — Ejemplo clínico con R</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n <- 10; p <- 0.7; k <- 0:n&quot;,&quot;bp <- barplot(dbinom(k, n, p), names.arg=k, col=&quot;steelblue&quot;,&quot;,&quot;        main=&quot;Binomial(10, 0.7): Nº de curaciones en 10 pacientes&quot;,&quot;,&quot;        xlab=&quot;Nº de pacientes curados&quot;, ylab=&quot;P(X=k)&quot;, ylim=c(0,0.3))&quot;,&quot;text(bp, dbinom(k,n,p)+0.012, round(dbinom(k,n,p),3), cex=0.7, font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span>; p <span class="ot">&lt;-</span> <span class="fl">0.7</span>; k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n</span>
@@ -971,7 +971,7 @@ Z para IC 99%: 2.576</code></pre>
 <p><strong>Cálculo a mano — <span class="math inline">\(P(X=7)\)</span>:</strong></p>
 <p><span class="math inline">\(\binom{10}{7} = \frac{10 \cdot 9 \cdot 8}{3 \cdot 2 \cdot 1} = 120\)</span></p>
 <p><span class="math inline">\(P(X=7) = 120 \cdot (0.7)^7 \cdot (0.3)^3 = 120 \cdot 0.0824 \cdot 0.027 = 0.267\)</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;Manual:&quot;, round(120*0.7^7*0.3^3,3),&quot;,&quot;    &quot;\ndbinom:&quot;, round(dbinom(7,10,0.7),3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Manual:"</span>, <span class="fu">round</span>(<span class="dv">120</span><span class="sc">*</span><span class="fl">0.7</span><span class="sc">^</span><span class="dv">7</span><span class="sc">*</span><span class="fl">0.3</span><span class="sc">^</span><span class="dv">3</span>,<span class="dv">3</span>),</span>
@@ -985,7 +985,7 @@ dbinom: 0.267</code></pre>
 </section>
 <section id="f.d.a.-de-la-binomial-cálculo-de-probabilidades-acumuladas" class="slide level2 center">
 <h2>f.d.a. de la Binomial — Cálculo de Probabilidades Acumuladas</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n <- 10; p <- 0.7; k <- 0:n&quot;,&quot;Fx <- pbinom(k, n, p)&quot;,&quot;plot(k, Fx, type=&quot;s&quot;, lwd=3, col=&quot;seagreen&quot;,&quot;,&quot;     main=expression(paste(&quot;f.d.a. Binomial(10, 0.7): F(k) = P(X ≤ k)&quot;)),&quot;,&quot;     xlab=&quot;Nº de pacientes curados (k)&quot;, ylab=&quot;F(k)&quot;, ylim=c(0,1))&quot;,&quot;abline(h=c(0,0.5,1), lty=3, col=&quot;grey&quot;); points(k, Fx, pch=19, col=&quot;seagreen&quot;, cex=1.3)&quot;,&quot;# Marcar F(7)&quot;,&quot;points(7, Fx[8], pch=19, col=&quot;darkgreen&quot;, cex=1.8)&quot;,&quot;text(7, Fx[8]-0.05, paste0(&quot;F(7) = &quot;, round(Fx[8],3)), col=&quot;darkgreen&quot;, font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span>; p <span class="ot">&lt;-</span> <span class="fl">0.7</span>; k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n</span>
@@ -1029,7 +1029,7 @@ dbinom: 0.267</code></pre>
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n <- 10; p <- 0.7&quot;,&quot;cat(&quot;P(X ≤ 7) =&quot;, round(pbinom(7,n,p), 4),&quot;,&quot;    &quot;\nP(X < 7)  = P(X ≤ 6) =&quot;, round(pbinom(6,n,p), 4), &quot;  ← ¡diferente!&quot;,&quot;,&quot;    &quot;\nP(X ≥ 7)  =&quot;, round(1-pbinom(6,n,p), 4),&quot;,&quot;    &quot;\nP(X > 7)  =&quot;, round(1-pbinom(7,n,p), 4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">10</span>; p <span class="ot">&lt;-</span> <span class="fl">0.7</span></span>
@@ -1089,7 +1089,7 @@ P(X &gt; 7)  = 0.3828</code></pre>
 </section>
 <section id="poisson-ejemplo-clínico-con-r" class="slide level2 center">
 <h2>Poisson — Ejemplo clínico con R</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;lambda <- 3; k <- 0:12&quot;,&quot;bp <- barplot(dpois(k, lambda), names.arg=k, col=&quot;coral&quot;,&quot;,&quot;        main=&quot;Poisson(3): Reacciones adversas por día&quot;,&quot;,&quot;        xlab=&quot;Nº de reacciones&quot;, ylab=&quot;P(X=k)&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">3</span>; k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">12</span></span>
@@ -1107,7 +1107,7 @@ P(X &gt; 7)  = 0.3828</code></pre>
 </div>
 <p><strong>Cálculo a mano — <span class="math inline">\(P(X=5)\)</span>:</strong></p>
 <p><span class="math inline">\(P(X=5) = \frac{3^5 e^{-3}}{5!} = \frac{243 \cdot 0.0498}{120} \approx 0.101\)</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;Manual:&quot;, round(3^5*exp(-3)/factorial(5),3),&quot;,&quot;    &quot;\ndpois:&quot;, round(dpois(5, lambda),3),&quot;,&quot;    &quot;\nP(X≤2) =&quot;, round(ppois(2, lambda),3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Manual:"</span>, <span class="fu">round</span>(<span class="dv">3</span><span class="sc">^</span><span class="dv">5</span><span class="sc">*</span><span class="fu">exp</span>(<span class="sc">-</span><span class="dv">3</span>)<span class="sc">/</span><span class="fu">factorial</span>(<span class="dv">5</span>),<span class="dv">3</span>),</span>
@@ -1123,7 +1123,7 @@ P(X≤2) = 0.423</code></pre>
 </section>
 <section id="f.d.a.-de-la-poisson-cálculo-de-probabilidades-acumuladas" class="slide level2 center">
 <h2>f.d.a. de la Poisson — Cálculo de Probabilidades Acumuladas</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;lambda <- 3; k <- 0:12&quot;,&quot;Fx <- ppois(k, lambda)&quot;,&quot;plot(k, Fx, type=&quot;s&quot;, lwd=3, col=&quot;seagreen&quot;,&quot;,&quot;     main=expression(paste(&quot;f.d.a. Poisson(λ=3): F(k) = P(X ≤ k)&quot;)),&quot;,&quot;     xlab=&quot;Nº de reacciones adversas (k)&quot;, ylab=&quot;F(k)&quot;, ylim=c(0,1))&quot;,&quot;abline(h=c(0,0.5,1), lty=3, col=&quot;grey&quot;); points(k, Fx, pch=19, col=&quot;seagreen&quot;, cex=1.3)&quot;,&quot;# Marcar F(2) y F(5)&quot;,&quot;points(c(2,5), Fx[c(3,6)], pch=19, col=c(&quot;darkred&quot;,&quot;steelblue&quot;), cex=1.8)&quot;,&quot;text(3, Fx[3]+0.05, paste0(&quot;F(2) = &quot;, round(Fx[3],3)), col=&quot;darkgreen&quot;, font=2)&quot;,&quot;text(6, Fx[6]+0.05, paste0(&quot;F(5) = &quot;, round(Fx[6],3)), col=&quot;steelblue&quot;, font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">3</span>; k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">12</span></span>
@@ -1146,7 +1146,7 @@ P(X≤2) = 0.423</code></pre>
 </div>
 </div>
 <p><span class="math display">\[P(X \leq 2) = \sum_{k=0}^{2} \frac{3^k e^{-3}}{k!} \quad P(2 &lt; X \leq 5) = F(5) - F(2)\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;cat(&quot;F(2) =&quot;, round(ppois(2,3),3), &quot;| F(5) =&quot;, round(ppois(5,3),3),&quot;,&quot;    &quot;| P(2<X≤5) =&quot;, round(ppois(5,3)-ppois(2,3),3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"F(2) ="</span>, <span class="fu">round</span>(<span class="fu">ppois</span>(<span class="dv">2</span>,<span class="dv">3</span>),<span class="dv">3</span>), <span class="st">"| F(5) ="</span>, <span class="fu">round</span>(<span class="fu">ppois</span>(<span class="dv">5</span>,<span class="dv">3</span>),<span class="dv">3</span>),</span>
@@ -1163,7 +1163,7 @@ P(X≤2) = 0.423</code></pre>
 <p><strong>William S. Gosset</strong> (1908), químico de Guinness, publicó bajo el seudónimo <strong>“Student”</strong>. Descubrió que al estimar <span class="math inline">\(\sigma\)</span> con <span class="math inline">\(s\)</span>, el cociente <span class="math inline">\(\frac{\bar{x}-\mu}{s/\sqrt{n}}\)</span> NO sigue una Normal, sino una distribución con <strong>colas más pesadas</strong>.</p>
 <p><span class="math display">\[T = \frac{\bar{X} - \mu}{S/\sqrt{n}} \sim t_{n-1}\]</span></p>
 <p><strong>Propiedades:</strong> - <strong>Simétrica</strong> alrededor de 0 (como la Normal) - Colas <strong>más pesadas</strong> que la Normal → valores extremos más probables - Cuando <span class="math inline">\(n \to \infty\)</span>, <span class="math inline">\(t_{n-1} \to N(0,1)\)</span> - Un solo parámetro: grados de libertad (<span class="math inline">\(gl = n-1\)</span>)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;curve(dnorm(x), -4, 4, lwd=3, col=&quot;steelblue&quot;, ylab=&quot;Densidad&quot;,&quot;,&quot;      main=&quot;Normal vs t-Student (simétrica, colas pesadas)&quot;)&quot;,&quot;curve(dt(x, 3), -4, 4, lwd=3, col=&quot;seagreen&quot;, add=TRUE)&quot;,&quot;curve(dt(x, 10), -4, 4, lwd=3, col=&quot;darkgreen&quot;, add=TRUE)&quot;,&quot;legend(&quot;topright&quot;, c(&quot;N(0,1)&quot;,&quot;t(3)&quot;,&quot;t(10)&quot;), col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;darkgreen&quot;), lwd=3, bty=&quot;n&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">col=</span><span class="st">"steelblue"</span>, <span class="at">ylab=</span><span class="st">"Densidad"</span>,</span>
@@ -1188,7 +1188,7 @@ P(X≤2) = 0.423</code></pre>
 <p><strong>Karl Pearson</strong> (1900). Surge como suma de <span class="math inline">\(k\)</span> normales estándar independientes al cuadrado:</p>
 <p><span class="math display">\[\chi^2_k = Z_1^2 + Z_2^2 + \cdots + Z_k^2 \sim \chi^2_k\]</span></p>
 <p><strong>Propiedades:</strong> - <strong>NO es simétrica</strong> (asimétrica positiva, cola a la derecha) - Solo toma valores <span class="math inline">\(\geq 0\)</span> - <span class="math inline">\(E(\chi^2_k) = k\)</span>, <span class="math inline">\(\text{Var}(\chi^2_k) = 2k\)</span> - Cuando <span class="math inline">\(k \to \infty\)</span>, tiende a Normal</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;curve(dchisq(x, 1), 0, 15, lwd=3, col=&quot;seagreen&quot;, ylab=&quot;Densidad&quot;,&quot;,&quot;      main=expression(paste(chi^2, &quot; — Asimétrica, solo valores ≥ 0&quot;)))&quot;,&quot;curve(dchisq(x, 3), 0, 15, lwd=3, col=&quot;darkgreen&quot;, add=TRUE)&quot;,&quot;curve(dchisq(x, 6), 0, 15, lwd=3, col=&quot;steelblue&quot;, add=TRUE)&quot;,&quot;legend(&quot;topright&quot;, c(expression(chi[1]^2),expression(chi[3]^2),expression(chi[6]^2)),&quot;,&quot;       col=c(&quot;seagreen&quot;,&quot;darkgreen&quot;,&quot;steelblue&quot;), lwd=3, bty=&quot;n&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">dchisq</span>(x, <span class="dv">1</span>), <span class="dv">0</span>, <span class="dv">15</span>, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">col=</span><span class="st">"seagreen"</span>, <span class="at">ylab=</span><span class="st">"Densidad"</span>,</span>
@@ -1214,7 +1214,7 @@ P(X≤2) = 0.423</code></pre>
 <p><strong>George W. Snedecor</strong> (1934), nombrada en honor a <strong>R.A. Fisher</strong>. Surge como cociente de dos <span class="math inline">\(\chi^2\)</span> independientes divididas por sus grados de libertad:</p>
 <p><span class="math display">\[F_{k_1, k_2} = \frac{\chi^2_{k_1} / k_1}{\chi^2_{k_2} / k_2}\]</span></p>
 <p><strong>Propiedades:</strong> - <strong>NO es simétrica</strong> (asimétrica positiva, como <span class="math inline">\(\chi^2\)</span>) - Solo toma valores <span class="math inline">\(\geq 0\)</span> - Dos parámetros: <span class="math inline">\(gl_1\)</span> (numerador) y <span class="math inline">\(gl_2\)</span> (denominador)</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;curve(df(x, 5, 5), 0, 5, lwd=3, col=&quot;steelblue&quot;, ylab=&quot;Densidad&quot;,&quot;,&quot;      main=&quot;Distribución F — Asimétrica, dos parámetros&quot;)&quot;,&quot;curve(df(x, 10, 5), 0, 5, lwd=3, col=&quot;seagreen&quot;, add=TRUE)&quot;,&quot;curve(df(x, 5, 20), 0, 5, lwd=3, col=&quot;darkgreen&quot;, add=TRUE)&quot;,&quot;legend(&quot;topright&quot;, c(&quot;F(5,5)&quot;,&quot;F(10,5)&quot;,&quot;F(5,20)&quot;), col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;darkgreen&quot;), lwd=3, bty=&quot;n&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">df</span>(x, <span class="dv">5</span>, <span class="dv">5</span>), <span class="dv">0</span>, <span class="dv">5</span>, <span class="at">lwd=</span><span class="dv">3</span>, <span class="at">col=</span><span class="st">"steelblue"</span>, <span class="at">ylab=</span><span class="st">"Densidad"</span>,</span>
@@ -1278,7 +1278,7 @@ P(X≤2) = 0.423</code></pre>
 </tbody>
 </table>
 <p><strong>Para <span class="math inline">\(\chi^2\)</span> y F (asimétricas), el test es inherentemente unilateral</strong> porque solo nos preocupan valores grandes del estadístico (discrepancias grandes de <span class="math inline">\(H_0\)</span>).</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# P-valor para χ² (siempre cola derecha)&quot;,&quot;chi_obs <- 13.87; gl <- 6&quot;,&quot;p_chi <- pchisq(chi_obs, gl, lower.tail=FALSE)&quot;,&quot;cat(&quot;χ² =&quot;, chi_obs, &quot;gl =&quot;, gl, &quot;→ P =&quot;, round(p_chi, 4))&quot;,&quot;&quot;,&quot;# P-valor para F (cola derecha si F > 1)&quot;,&quot;F_obs <- 3.5; gl1 <- 5; gl2 <- 20&quot;,&quot;p_F <- pf(F_obs, gl1, gl2, lower.tail=FALSE)&quot;,&quot;cat(&quot;\nF =&quot;, F_obs, &quot;gl =&quot;, gl1, &quot;,&quot;, gl2, &quot;→ P =&quot;, round(p_F, 4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># P-valor para χ² (siempre cola derecha)</span></span>
@@ -1441,7 +1441,7 @@ F = 3.5 gl = 5 , 20 → P = 0.0196</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(1,3), mar=c(4,4,3,1))&quot;,&quot;curve(dnorm(x), -4,4, col=&quot;steelblue&quot;, lwd=2, main=&quot;N(0,1)&quot;, xlab=&quot;x&quot;)&quot;,&quot;barplot(dbinom(0:10,10,0.5), names=0:10, col=&quot;seagreen&quot;,&quot;,&quot;        main=&quot;Bin(10,0.5)&quot;, xlab=&quot;x&quot;, ylab=&quot;P(X=x)&quot;)&quot;,&quot;barplot(dpois(0:10,3), names=0:10, col=&quot;seagreen&quot;,&quot;,&quot;        main=&quot;Pois(λ=3)&quot;, xlab=&quot;x&quot;, ylab=&quot;P(X=x)&quot;)&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -1508,7 +1508,7 @@ F = 3.5 gl = 5 , 20 → P = 0.0196</code></pre>
 <section id="binomial-normal-condiciones-y-visualización" class="slide level2 center">
 <h2>Binomial → Normal — Condiciones y visualización</h2>
 <p><strong>¿Cuándo funciona?</strong> Cuando <span class="math inline">\(np \geq 5\)</span> y <span class="math inline">\(n(1-p) \geq 5\)</span>, el histograma binomial adopta forma de campana.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(2,2), mar=c(4,4,3,1))&quot;,&quot;&quot;,&quot;# Caso 1: NO se cumple (n=10, p=0.1 → np=1 < 5)&quot;,&quot;n<-10; p<-0.1; x<-0:n&quot;,&quot;barplot(dbinom(x,n,p), names=x, col=&quot;seagreen&quot;, main=paste0(&quot;NO aprox: n=&quot;,n,&quot;, p=&quot;,p,&quot; (np=&quot;,n*p,&quot;<5)&quot;))&quot;,&quot;&quot;,&quot;# Caso 2: NO se cumple (n=10, p=0.9 → n(1-p)=1 < 5)&quot;,&quot;p<-0.9&quot;,&quot;barplot(dbinom(x,n,p), names=x, col=&quot;seagreen&quot;, main=paste0(&quot;NO aprox: n=&quot;,n,&quot;, p=&quot;,p,&quot; (n(1-p)=&quot;,n*(1-p),&quot;<5)&quot;))&quot;,&quot;&quot;,&quot;# Caso 3: SÍ se cumple (n=50, p=0.3 → np=15, n(1-p)=35≥5)&quot;,&quot;n<-50; p<-0.3; x<-0:n&quot;,&quot;bp <- barplot(dbinom(x,n,p), names=ifelse(x%%5==0,x,&quot;&quot;), col=&quot;steelblue&quot;,&quot;,&quot;        main=paste0(&quot;SÍ aprox: n=&quot;,n,&quot;, p=&quot;,p,&quot; (np=&quot;,n*p,&quot;≥5, n(1-p)=&quot;,n*(1-p),&quot;≥5)&quot;))&quot;,&quot;curve(dnorm(x,n*p,sqrt(n*p*(1-p)))*1, add=T, col=&quot;darkgreen&quot;, lwd=2, n=200)&quot;,&quot;&quot;,&quot;# Caso 4: SÍ se cumple (n=100, p=0.5 → ambos ≥5)&quot;,&quot;n<-100; p<-0.5; x<-0:n&quot;,&quot;bp <- barplot(dbinom(x,n,p), names=ifelse(x%%25==0,x,&quot;&quot;), col=&quot;steelblue&quot;,&quot;,&quot;        main=paste0(&quot;SÍ aprox: n=&quot;,n,&quot;, p=&quot;,p,&quot; → forma campana perfecta&quot;))&quot;,&quot;curve(dnorm(x,n*p,sqrt(n*p*(1-p)))*1, add=T, col=&quot;darkgreen&quot;, lwd=2, n=200)&quot;,&quot;&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -1576,7 +1576,7 @@ F = 3.5 gl = 5 , 20 → P = 0.0196</code></pre>
 </tbody>
 </table>
 <p><strong>Ejemplo clínico:</strong> Fármaco 40% efectivo, <span class="math inline">\(n=20\)</span> pacientes. <span class="math inline">\(P(X \leq 10)\)</span>:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n<-20; p<-0.4; k<-10&quot;,&quot;exacto <- pbinom(k, n, p)&quot;,&quot;sin_corr <- pnorm(k, n*p, sqrt(n*p*(1-p)))&quot;,&quot;con_corr <- pnorm(k+0.5, n*p, sqrt(n*p*(1-p)))&quot;,&quot;cat(&quot;Exacto (Binomial):     &quot;, round(exacto, 4),&quot;,&quot;    &quot;\nNormal sin corrección: &quot;, round(sin_corr, 4),&quot;,&quot;    &quot;\nNormal con corrección:  &quot;, round(con_corr, 4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="dv">20</span>; p<span class="ot">&lt;-</span><span class="fl">0.4</span>; k<span class="ot">&lt;-</span><span class="dv">10</span></span>
@@ -1610,7 +1610,7 @@ Normal con corrección:   0.8731</code></pre>
 <section id="poisson-normal-condiciones" class="slide level2 center">
 <h2>Poisson → Normal — Condiciones</h2>
 <p><strong>¿Cuándo funciona?</strong> Cuando <span class="math inline">\(\lambda \geq 10\)</span>, el histograma de Poisson adopta forma simétrica.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(2,2), mar=c(4,4,3,1))&quot;,&quot;&quot;,&quot;# Caso 1: λ=2 → NO se cumple (muy asimétrica)&quot;,&quot;lambda<-2; x<-0:(lambda*3)&quot;,&quot;barplot(dpois(x,lambda), names=x, col=&quot;seagreen&quot;,&quot;,&quot;        main=paste0(&quot;NO aprox: λ=&quot;,lambda,&quot; < 10 (asimétrica)&quot;))&quot;,&quot;&quot;,&quot;# Caso 2: λ=5 → NO se cumple (todavía asimétrica)&quot;,&quot;lambda<-5; x<-0:(lambda*3)&quot;,&quot;barplot(dpois(x,lambda), names=x, col=&quot;seagreen&quot;,&quot;,&quot;        main=paste0(&quot;NO aprox: λ=&quot;,lambda,&quot; < 10&quot;))&quot;,&quot;&quot;,&quot;# Caso 3: λ=10 → SÍ se cumple (empieza a ser simétrica)&quot;,&quot;lambda<-10; x<-0:(lambda*2)&quot;,&quot;bp <- barplot(dpois(x,lambda), names=ifelse(x%%5==0,x,&quot;&quot;), col=&quot;steelblue&quot;,&quot;,&quot;        main=paste0(&quot;SÍ aprox: λ=&quot;,lambda,&quot; ≥ 10&quot;))&quot;,&quot;curve(dnorm(x,lambda,sqrt(lambda))*1, add=T, col=&quot;darkgreen&quot;, lwd=2, n=200)&quot;,&quot;&quot;,&quot;# Caso 4: λ=25 → SÍ se cumple (claramente acampanada)&quot;,&quot;lambda<-25; x<-0:(lambda*2)&quot;,&quot;bp <- barplot(dpois(x,lambda), names=ifelse(x%%10==0,x,&quot;&quot;), col=&quot;steelblue&quot;,&quot;,&quot;        main=paste0(&quot;SÍ aprox: λ=&quot;,lambda,&quot; → forma campana clara&quot;))&quot;,&quot;curve(dnorm(x,lambda,sqrt(lambda))*1, add=T, col=&quot;darkgreen&quot;, lwd=2, n=200)&quot;,&quot;&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -1649,7 +1649,7 @@ Normal con corrección:   0.8731</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;lambda<-10; k<-7&quot;,&quot;exacto <- ppois(k, lambda)&quot;,&quot;con_corr <- pnorm(k+0.5, lambda, sqrt(lambda))&quot;,&quot;cat(&quot;Exacto (Poisson):       &quot;, round(exacto, 4),&quot;,&quot;    &quot;\nNormal con corrección:  &quot;, round(con_corr, 4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a aria-hidden="true" tabindex="-1"></a>lambda<span class="ot">&lt;-</span><span class="dv">10</span>; k<span class="ot">&lt;-</span><span class="dv">7</span></span>
@@ -1747,7 +1747,7 @@ Normal con corrección:   0.2146</code></pre>
 <li><span class="math inline">\(P(X \leq 22) = 15.9\%\)</span> de la población</li>
 <li><span class="math inline">\(P(X=8) = \binom{10}{8}(0.7)^8(0.3)^2 = 23.3\%\)</span></li>
 </ol>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;mu <- 30; sigma <- 8&quot;,&quot;par(mfrow=c(1,2), mar=c(4,4,3,1))&quot;,&quot;# Panel 1: Distribución normal&quot;,&quot;curve(dnorm(x, mu, sigma), mu-24, mu+24, lwd=3, col=&quot;steelblue&quot;,&quot;,&quot;      main=paste0(&quot;P(X≤22) = &quot;, round(pnorm(22,mu,sigma)*100,1),&quot;%&quot;),&quot;,&quot;      xlab=&quot;Fuerza (kg)&quot;, ylab=&quot;Densidad&quot;)&quot;,&quot;abline(v=22, col=&quot;darkgreen&quot;, lwd=2)&quot;,&quot;xr <- seq(mu-24, 22, 0.1)&quot;,&quot;polygon(c(xr, rev(xr)), c(dnorm(xr,mu,sigma), rep(0,length(xr))), &quot;,&quot;        col=rgb(0,0.5,0.3,0.3), border=NA)&quot;,&quot;# Panel 2: Binomial&quot;,&quot;p_binom <- dbinom(8, 10, 0.7)&quot;,&quot;probs <- dbinom(0:10, 10, 0.7)&quot;,&quot;highlight <- ifelse(0:10==8, &quot;coral&quot;, &quot;steelblue&quot;)&quot;,&quot;barplot(probs, names=0:10, col=highlight, border=&quot;white&quot;,&quot;,&quot;        main=paste0(&quot;Bin(10,0.7): P(X=8)=&quot;, round(p_binom*100,1),&quot;%&quot;),&quot;,&quot;        xlab=&quot;Nº mejorías&quot;, ylab=&quot;Probabilidad&quot;)&quot;,&quot;abline(h=p_binom, col=&quot;darkgreen&quot;, lty=2, lwd=2)&quot;,&quot;par(mfrow=c(1,1))&quot;,&quot;&quot;,&quot;cat(&quot;Z =&quot;, round((22-30)/8,1), &quot;\nP(X≤22) =&quot;, round(pnorm(22,30,8)*100,1), &quot;%&quot;,&quot;,&quot;    &quot;\nP(X=8) =&quot;, round(dbinom(8,10,0.7)*100,1), &quot;%&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">30</span>; sigma <span class="ot">&lt;-</span> <span class="dv">8</span></span>
@@ -1803,7 +1803,7 @@ P(X=8) = 23.3 %</code></pre>
 </section>
 <section id="distribución-normal-y-estandarización" class="slide level2 center">
 <h2>Distribución Normal y estandarización</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Propiedades N(μ, σ²)&quot;,&quot;mu <- 30; sigma <- 8&quot;,&quot;pnorm(22, mu, sigma)                     # P(X < 22) = 15.9%&quot;,&quot;pnorm(38, mu, sigma) - pnorm(22, mu, sigma)  # P(22 < X < 38) = 68.3%&quot;,&quot;&quot;,&quot;# Z-scores&quot;,&quot;z <- (22 - 30) / 8                       # Z = -1.0&quot;,&quot;pnorm(-1)                                 # P(Z < -1) = 15.9%&quot;,&quot;&quot;,&quot;# Percentiles clave&quot;,&quot;qnorm(0.975)                              # Z = 1.96 (IC 95%)&quot;,&quot;qnorm(0.995)                              # Z = 2.576 (IC 99%)&quot;,&quot;&quot;,&quot;# lower.tail = FALSE para cola derecha&quot;,&quot;pnorm(1.96, lower.tail = FALSE)           # P(Z > 1.96) = 2.5%&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Propiedades N(μ, σ²)</span></span>
@@ -1826,7 +1826,7 @@ P(X=8) = 23.3 %</code></pre>
 </section>
 <section id="distribuciones-discretas" class="slide level2 center">
 <h2>Distribuciones discretas</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Binomial(n, p) — nº de éxitos en n ensayos&quot;,&quot;n <- 10; p <- 0.7&quot;,&quot;dbinom(8, n, p)                           # P(X = 8) exacto&quot;,&quot;pbinom(7, n, p)                           # P(X ≤ 7)&quot;,&quot;pbinom(7, n, p, lower.tail = FALSE)       # P(X > 7) = P(X ≥ 8)&quot;,&quot;&quot;,&quot;# Poisson(λ) — nº de eventos en intervalo&quot;,&quot;lambda <- 4&quot;,&quot;dpois(3, lambda)                          # P(X = 3)&quot;,&quot;ppois(2, lambda)                          # P(X ≤ 2)&quot;,&quot;&quot;,&quot;# χ² y F — colas asimétricas&quot;,&quot;pchisq(13.87, 6, lower.tail = FALSE)      # P(χ²₆ > 13.87)&quot;,&quot;pf(3.5, 5, 20, lower.tail = FALSE)        # P(F₅,₂₀ > 3.5)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Binomial(n, p) — nº de éxitos en n ensayos</span></span>
@@ -1848,7 +1848,7 @@ P(X=8) = 23.3 %</code></pre>
 </section>
 <section id="aproximaciones" class="slide level2 smaller scrollable">
 <h2>Aproximaciones</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Binomial → Normal: np > 5 y n(1-p) > 5&quot;,&quot;n <- 50; p <- 0.3&quot;,&quot;p_exacto <- pbinom(10, n, p)&quot;,&quot;p_normal <- pnorm(10.5, n*p, sqrt(n*p*(1-p)))  # Con corrección +0.5&quot;,&quot;&quot;,&quot;# Poisson → Normal: λ > 10&quot;,&quot;lambda <- 25&quot;,&quot;p_pois <- ppois(20, lambda)&quot;,&quot;p_norm <- pnorm(20.5, lambda, sqrt(lambda))    # Con corrección +0.5&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb63"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb63-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Binomial → Normal: np &gt; 5 y n(1-p) &gt; 5</span></span>

@@ -420,7 +420,7 @@
 <li><strong>Variable:</strong> característica medida</li>
 <li><strong>Valor perdido (missing):</strong> dato no observado</li>
 </ul>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(1,1,2,1))&quot;,&quot;plot(NA, xlim=c(0,10), ylim=c(0,5), axes=F, xlab=&quot;&quot;, ylab=&quot;&quot;, main=&quot;Del Individuo al Dato&quot;)&quot;,&quot;&quot;,&quot;# Caja POBLACIÓN&quot;,&quot;rect(0.3, 2.5, 2.5, 4.5, col=rgb(0.2,0.5,0.8,0.15), border=&quot;#1a5276&quot;, lwd=2.5)&quot;,&quot;text(1.4, 3.8, &quot;POBLACIÓN&quot;, font=2, cex=0.9, col=&quot;#1a5276&quot;)&quot;,&quot;text(1.4, 3.3, &quot;N (inaccesible)&quot;, cex=0.7, col=&quot;#1a5276&quot;)&quot;,&quot;text(1.4, 2.9, &quot;(inaccesible)&quot;, cex=0.6, col=&quot;grey40&quot;)&quot;,&quot;&quot;,&quot;# Flecha 1&quot;,&quot;arrows(2.6, 3.5, 3.9, 3.5, lwd=2, col=&quot;darkgreen&quot;, length=0.12)&quot;,&quot;text(3.25, 3.85, &quot;Muestreo&quot;, cex=0.7, col=&quot;darkgreen&quot;, font=2)&quot;,&quot;&quot;,&quot;# Caja MUESTRA&quot;,&quot;rect(4.0, 2.5, 6.2, 4.5, col=rgb(0.2,0.7,0.3,0.15), border=&quot;#1e6e3e&quot;, lwd=2.5)&quot;,&quot;text(5.1, 3.8, &quot;MUESTRA&quot;, font=2, cex=0.9, col=&quot;#1e6e3e&quot;)&quot;,&quot;text(5.1, 3.3, paste0(&quot;n = &quot;, 30), cex=0.7, col=&quot;#1e6e3e&quot;)&quot;,&quot;text(5.1, 2.9, &quot;(accesible)&quot;, cex=0.6, col=&quot;grey40&quot;)&quot;,&quot;&quot;,&quot;# Flecha 2&quot;,&quot;arrows(6.3, 3.5, 7.6, 3.5, lwd=2, col=&quot;darkgreen&quot;, length=0.12)&quot;,&quot;text(6.95, 3.85, &quot;Medición&quot;, cex=0.7, col=&quot;darkgreen&quot;, font=2)&quot;,&quot;&quot;,&quot;# Caja DATOS&quot;,&quot;rect(7.7, 2.5, 9.9, 4.5, col=rgb(0.8,0.4,0.1,0.15), border=&quot;#b03a2e&quot;, lwd=2.5)&quot;,&quot;text(8.8, 3.8, &quot;DATOS&quot;, font=2, cex=0.9, col=&quot;#b03a2e&quot;)&quot;,&quot;text(8.8, 3.3, &quot;n × p&quot;, cex=0.7, col=&quot;#b03a2e&quot;)&quot;,&quot;text(8.8, 2.9, &quot;(matriz)&quot;, cex=0.6, col=&quot;grey40&quot;)&quot;,&quot;&quot;,&quot;# Flecha hacia abajo desde DATOS&quot;,&quot;arrows(8.8, 2.4, 8.8, 1.8, lwd=2, col=&quot;steelblue&quot;, length=0.12)&quot;,&quot;arrows(8.8, 1.8, 3.5, 1.2, lwd=2, col=&quot;steelblue&quot;, length=0.12)&quot;,&quot;arrows(8.8, 1.8, 7.0, 1.2, lwd=2, col=&quot;steelblue&quot;, length=0.12)&quot;,&quot;&quot;,&quot;# Descripción e Inferencia&quot;,&quot;text(2.0, 1.0, &quot;Descriptiva\n(resumir)&quot;, cex=0.7, col=&quot;#1a5276&quot;, font=2)&quot;,&quot;text(5.5, 1.0, &quot;Inferencia\n(extender a pob.)&quot;, cex=0.7, col=&quot;#1a5276&quot;, font=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>))</span>
@@ -554,7 +554,7 @@
 <h2>Tipos de variables — Cualitativas</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(4,4,3,1))&quot;,&quot;diag <- c(Lumbalgia=40, Cervicalgia=35, Omalgia=25)&quot;,&quot;barplot(diag, col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;), main=&quot;Nominal: Diagnóstico&quot;,&quot;,&quot;        ylab=&quot;Frecuencia&quot;, ylim=c(0,45))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -571,7 +571,7 @@
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(4,4,3,1))&quot;,&quot;eva <- c(Leve=30, Moderado=45, Intenso=20, Muy_intenso=5)&quot;,&quot;barplot(eva, col=colorRampPalette(c(&quot;lightyellow&quot;,&quot;darkred&quot;))(4),&quot;,&quot;        main=&quot;Ordinal: Nivel de Dolor (EVA)&quot;, ylab=&quot;Frecuencia&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -593,7 +593,7 @@
 <h2>Tipos de variables — Cuantitativas</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(4,4,3,1))&quot;,&quot;ses <- c(4,6,8,10,12); freq <- c(5,15,25,10,5)&quot;,&quot;barplot(setNames(freq,ses), col=&quot;seagreen&quot;, main=&quot;Discreta: Nº Sesiones&quot;,&quot;,&quot;        xlab=&quot;Sesiones&quot;, ylab=&quot;Frecuencia&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -610,7 +610,7 @@
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(4,4,3,1))&quot;,&quot;set.seed(42)&quot;,&quot;rom <- rnorm(200, 150, 20)&quot;,&quot;hist(rom, col=&quot;steelblue&quot;, border=&quot;white&quot;, breaks=20, main=&quot;Continua: ROM (grados)&quot;,&quot;,&quot;     xlab=&quot;Grados&quot;, ylab=&quot;Frecuencia&quot;, freq=FALSE)&quot;,&quot;curve(dnorm(x,150,20), add=T, col=&quot;darkgreen&quot;, lwd=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -645,7 +645,7 @@
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mar=c(3, 1, 2, 1))&quot;,&quot;plot(NA, xlim=c(0, 10), ylim=c(0, 4), axes=F, xlab=&quot;&quot;, ylab=&quot;&quot;,&quot;,&quot;     main=&quot;Pérdida de Información al Categorizar&quot;)&quot;,&quot;&quot;,&quot;# Flecha horizontal&quot;,&quot;arrows(0.5, 2, 9.5, 2, lwd=3, col=&quot;#2c3e50&quot;, length=0.12)&quot;,&quot;text(5, 2.4, &quot;MAYOR información                                     MENOR información&quot;, cex=0.8, col=&quot;#2c3e50&quot;, font=2)&quot;,&quot;&quot;,&quot;# Cajas para cada nivel&quot;,&quot;cw <- 1.6; yb <- 1.2; yt <- 1.8&quot;,&quot;cols <- c(&quot;#1a5276&quot;,&quot;#2471a3&quot;,&quot;#2e86c1&quot;,&quot;#7fb3d8&quot;,&quot;#b3d4ec&quot;)&quot;,&quot;labels <- c(&quot;Continua&quot;, &quot;Discreta&quot;, &quot;Ordinal&quot;, &quot;Nominal&quot;, &quot;Binaria&quot;)&quot;,&quot;examples <- c(&quot;Edad 22.2 a.&quot;, &quot;Edad 22 a.&quot;, &quot;Grupos edad&quot;, &quot;Edad > 35&quot;, &quot;Sí / No&quot;)&quot;,&quot;for(i in 1:5){&quot;,&quot;  xl <- 0.4 + (i-1)*1.85&quot;,&quot;  rect(xl, yb, xl+cw, yt, col=cols[i], border=&quot;white&quot;, lwd=2)&quot;,&quot;  text(xl+cw/2, (yb+yt)/2, labels[i], col=&quot;white&quot;, font=2, cex=0.85)&quot;,&quot;  text(xl+cw/2, yb-0.3, examples[i], col=cols[i], font=2, cex=0.7)&quot;,&quot;}&quot;,&quot;# Flechas de pérdida&quot;,&quot;for(i in 1:4){&quot;,&quot;  xm <- 0.4 + i*1.85 - 0.12&quot;,&quot;  arrows(xm, 2.8, xm, 2.2, lwd=1.5, col=&quot;coral&quot;, length=0.08)&quot;,&quot;}&quot;,&quot;text(5, 3.1, &quot;Pérdida de información&quot;, col=&quot;coral&quot;, cex=0.7, font=3)&quot;,&quot;&quot;,&quot;# Nota al pie&quot;,&quot;text(5, 0.3, &quot;Cada flecha hacia la derecha destruye información original no recuperable&quot;, cex=0.7, col=&quot;grey40&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
@@ -811,7 +811,7 @@
 </tbody>
 </table>
 <p><strong>Ejemplo — ROM de rodilla (°):</strong> 125, 132, 128, 135, 130</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;x <- c(125, 132, 128, 135, 130)&quot;,&quot;par(mar=c(4,4,2,1))&quot;,&quot;bp <- barplot(x, names.arg=1:5, col=&quot;steelblue&quot;, border=&quot;white&quot;,&quot;,&quot;        main=paste0(&quot;ROM en 5 pacientes — Suma = &quot;, sum(x), &quot;°&quot;),&quot;,&quot;        xlab=&quot;Paciente i&quot;, ylab=&quot;Grados (°)&quot;, ylim=c(0,150))&quot;,&quot;text(bp, x+5, x, font=2, cex=0.9)&quot;,&quot;abline(h=mean(x), col=&quot;darkgreen&quot;, lwd=2.5, lty=2)&quot;,&quot;text(5.5, mean(x)+4, paste0(&quot;Media = &quot;, mean(x), &quot;°&quot;), col=&quot;darkgreen&quot;, font=2, cex=0.95)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">132</span>, <span class="dv">128</span>, <span class="dv">135</span>, <span class="dv">130</span>)</span>
@@ -975,7 +975,7 @@
 </section>
 <section id="gráficos-para-variables-nominales" class="slide level2 center">
 <h2>Gráficos para variables nominales</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;grupos <- c(A=150, B=75, AB=25, O=250)&quot;,&quot;cols <- c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;,&quot;seagreen&quot;)&quot;,&quot;par(mfrow=c(1,2), mar=c(4,4,4,1))&quot;,&quot;bp <- barplot(grupos, col=cols, main=&quot;Diagrama de Barras&quot;, ylab=&quot;Frecuencia&quot;, ylim=c(0,280))&quot;,&quot;text(bp, grupos+8, grupos, font=2)&quot;,&quot;pie(grupos, col=cols, main=&quot;Diagrama de Sectores&quot;,&quot;,&quot;    labels=paste(names(grupos),&quot;\n&quot;,grupos,&quot; (&quot;,round(grupos/500*100,0),&quot;%)&quot;,sep=&quot;&quot;))&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>grupos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A=</span><span class="dv">150</span>, <span class="at">B=</span><span class="dv">75</span>, <span class="at">AB=</span><span class="dv">25</span>, <span class="at">O=</span><span class="dv">250</span>)</span>
@@ -1195,7 +1195,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;set.seed(123); colest <- rnorm(157, 168, 25)&quot;,&quot;hist(colest, breaks=seq(101,236,by=13.5), col=&quot;steelblue&quot;, border=&quot;white&quot;,&quot;,&quot;     main=&quot;Colesterol en Pacientes de Fisioterapia (n=157)&quot;, xlab=&quot;mg/dL&quot;, ylab=&quot;Frecuencia&quot;)&quot;,&quot;abline(v=mean(colest), col=&quot;darkgreen&quot;, lwd=3, lty=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>); colest <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">157</span>, <span class="dv">168</span>, <span class="dv">25</span>)</span>
@@ -1214,7 +1214,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </section>
 <section id="guía-visual-qué-gráfico-uso" class="slide level2 center">
 <h2>Guía visual: ¿qué gráfico uso?</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(2,2), mar=c(4,4,3,1))&quot;,&quot;&quot;,&quot;# 1 variable nominal → sectores&quot;,&quot;grupos <- c(A=150, B=75, AB=25, O=250)&quot;,&quot;pie(grupos, col=c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;,&quot;seagreen&quot;),&quot;,&quot;    main=&quot;1 Variable Nominal\n→ Diagrama de Sectores&quot;)&quot;,&quot;set.seed(123)&quot;,&quot;&quot;,&quot;# 1 variable ordinal/discreta → barras&quot;,&quot;barplot(c(25,98,159,147,71), names=c(&quot;M.Peor&quot;,&quot;Peor&quot;,&quot;Igual&quot;,&quot;Mejor&quot;,&quot;M.Mejor&quot;),&quot;,&quot;        col=heat.colors(5), main=&quot;1 Variable Ordinal\n→ Diagrama de Barras&quot;, ylab=&quot;Frecuencia&quot;)&quot;,&quot;&quot;,&quot;# 1 variable continua → histograma&quot;,&quot;hist(rnorm(500,150,20), col=&quot;steelblue&quot;, border=&quot;white&quot;, breaks=20,&quot;,&quot;     main=&quot;1 Variable Continua\n→ Histograma&quot;, xlab=&quot;ROM (grados)&quot;, ylab=&quot;Frecuencia&quot;)&quot;,&quot;&quot;,&quot;# 2 variables (continua vs categórica) → boxplot&quot;,&quot;boxplot(rnorm(50,150,10)~rep(c(&quot;A&quot;,&quot;B&quot;),each=25), col=c(&quot;steelblue&quot;,&quot;coral&quot;),&quot;,&quot;        main=&quot;1 Continua + 1 Categórica\n→ Boxplot Comparativo&quot;, ylab=&quot;ROM&quot;)&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -1275,7 +1275,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(1,2), mar=c(4,4,4,1))&quot;,&quot;hist(colest, breaks=40, col=&quot;steelblue&quot;, border=&quot;white&quot;,&quot;,&quot;     main=&quot;Demasiados intervalos → ruido&quot;, xlab=&quot;mg/dL&quot;)&quot;,&quot;hist(colest, breaks=12, col=&quot;steelblue&quot;, border=&quot;white&quot;,&quot;,&quot;     main=&quot;Intervalos adecuados → forma real&quot;, xlab=&quot;mg/dL&quot;)&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">1</span>))</span>
@@ -1301,7 +1301,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 <section id="polígono-de-frecuencias-y-diagrama-de-puntos" class="slide level2 center">
 <h2>Polígono de frecuencias y diagrama de puntos</h2>
 <p><strong>Polígono:</strong> unir puntos medios superiores de barras → visualiza la forma.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;edad<-c(15,16,17,18,19,20); freq<-c(5,28,64,18,6,3)&quot;,&quot;plot(edad, freq, type=&quot;b&quot;, pch=19, col=&quot;steelblue&quot;, lwd=3, cex=2,&quot;,&quot;     main=&quot;Polígono de Frecuencias: Edad (n=124)&quot;, xlab=&quot;Edad&quot;, ylab=&quot;Frecuencia&quot;, ylim=c(0,70))&quot;,&quot;grid(col=&quot;grey80&quot;); rect(edad-0.3, 0, edad+0.3, freq, col=rgb(0,0,1,0.15), border=NA)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a aria-hidden="true" tabindex="-1"></a>edad<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">15</span>,<span class="dv">16</span>,<span class="dv">17</span>,<span class="dv">18</span>,<span class="dv">19</span>,<span class="dv">20</span>); freq<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">5</span>,<span class="dv">28</span>,<span class="dv">64</span>,<span class="dv">18</span>,<span class="dv">6</span>,<span class="dv">3</span>)</span>
@@ -1335,7 +1335,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </div>
 </div>
 <p><strong>Ejemplo — Fuerza de prensión manual (kg) en 20 pacientes:</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;set.seed(789)&quot;,&quot;fuerza <- round(rnorm(20, mean = 30, sd = 6), 0)&quot;,&quot;cat(&quot;Datos de fuerza (kg):&quot;, sort(fuerza), &quot;\n\n&quot;)&quot;,&quot;stem(fuerza)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">789</span>)</span>
@@ -1384,7 +1384,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 <section id="pictogramas-nube-de-palabras-y-diagramas-comparativos" class="slide level2 center">
 <h2>Pictogramas, nube de palabras y diagramas comparativos</h2>
 <p><strong>Principios:</strong> área ∝ frecuencia. Incluir <span class="math inline">\(n\)</span>, unidades y año. Para comparar grupos, usar <strong>frecuencia relativa (%)</strong>.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;diagnosticos <- c(rep(&quot;Lumbalgia&quot;,40), rep(&quot;Cervicalgia&quot;,35), rep(&quot;Omalgia&quot;,25),&quot;,&quot;                  rep(&quot;Artrosis&quot;,20), rep(&quot;Esguince&quot;,18), rep(&quot;Tendinitis&quot;,12))&quot;,&quot;freq_table <- sort(table(diagnosticos), decreasing=TRUE)&quot;,&quot;par(mar=c(4,9,4,1))&quot;,&quot;barplot(as.numeric(freq_table), names=names(freq_table), horiz=TRUE, las=1,&quot;,&quot;        col=colorRampPalette(c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;))(6),&quot;,&quot;        main=&quot;Diagnósticos en Fisioterapia (n=150)&quot;, xlab=&quot;Frecuencia&quot;, cex.names=0.85)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>diagnosticos <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Lumbalgia"</span>,<span class="dv">40</span>), <span class="fu">rep</span>(<span class="st">"Cervicalgia"</span>,<span class="dv">35</span>), <span class="fu">rep</span>(<span class="st">"Omalgia"</span>,<span class="dv">25</span>),</span>
@@ -1406,7 +1406,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </section>
 <section id="nube-de-palabras-términos-estadísticos-en-fisioterapia" class="slide level2 center">
 <h2>Nube de palabras — Términos estadísticos en fisioterapia</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Nube de palabras con términos estadísticos&quot;,&quot;terminos <- c(&quot;,&quot;  &quot;Media&quot;,&quot;Mediana&quot;,&quot;Moda&quot;,&quot;Varianza&quot;,&quot;Desviación&quot;,&quot;Percentil&quot;,&quot;Cuartil&quot;,&quot;,&quot;  &quot;Histograma&quot;,&quot;Boxplot&quot;,&quot;Dispersión&quot;,&quot;Barras&quot;,&quot;Sectores&quot;,&quot;Frecuencia&quot;,&quot;,&quot;  &quot;Muestra&quot;,&quot;Población&quot;,&quot;Variable&quot;,&quot;Continua&quot;,&quot;Discreta&quot;,&quot;Nominal&quot;,&quot;Ordinal&quot;,&quot;,&quot;  &quot;Normal&quot;,&quot;Asimetría&quot;,&quot;Curtosis&quot;,&quot;RIQ&quot;,&quot;Coeficiente&quot;,&quot;ECDF&quot;,&quot;Densidad&quot;,&quot;,&quot;  &quot;Fisioterapia&quot;,&quot;ROM&quot;,&quot;EVA&quot;,&quot;Diagnóstico&quot;,&quot;Rehabilitación&quot;,&quot;Dolor&quot;,&quot;,&quot;  &quot;Inferencia&quot;,&quot;Estimación&quot;,&quot;Contraste&quot;,&quot;P-valor&quot;,&quot;Significación&quot;&quot;,&quot;)&quot;,&quot;freqs <- c(15,12,10,9,8,7,7,8,7,9,10,8,12,&quot;,&quot;           14,14,13,11,10,11,10,&quot;,&quot;           8,6,6,7,5,4,7,&quot;,&quot;           5,4,5,6,5,5,&quot;,&quot;           4,3,3,3,3)&quot;,&quot;set.seed(123)&quot;,&quot;par(mar=c(1,1,2,1))&quot;,&quot;plot(NA, xlim=c(0,10), ylim=c(0,10), axes=F, xlab=&quot;&quot;, ylab=&quot;&quot;,&quot;,&quot;     main=&quot;Términos Estadísticos en Fisioterapia Basada en la Evidencia&quot;)&quot;,&quot;cols <- colorRampPalette(c(&quot;#1a5276&quot;,&quot;#2471a3&quot;,&quot;#2e86c1&quot;,&quot;#3498db&quot;,&quot;#85c1e9&quot;))(length(terminos))&quot;,&quot;for(i in seq_along(terminos)){&quot;,&quot;  text(runif(1,0.5,9.5), runif(1,0.5,9.5), terminos[i],&quot;,&quot;       cex=freqs[i]/5, col=cols[i], font=sample(1:2,1))&quot;,&quot;}&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Nube de palabras con términos estadísticos</span></span>
@@ -1452,7 +1452,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </section>
 <section id="variables-y-estructura-de-datos" class="slide level2 center">
 <h2>Variables y estructura de datos</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Tipos de variables en fisioterapia&quot;,&quot;diagnostico <- c(&quot;Lumbalgia&quot;,&quot;Cervicalgia&quot;,&quot;Omalgia&quot;)  # Nominal&quot;,&quot;eva_dolor   <- c(3, 5, 7, 2, 8, 5)                      # Ordinal (0-10)&quot;,&quot;n_sesiones  <- c(5, 8, 3, 12, 6, 9)                     # Discreta&quot;,&quot;rom_hombro  <- c(145, 152, 138, 160, 148, 155)          # Continua&quot;,&quot;&quot;,&quot;# Tabla de frecuencias&quot;,&quot;grupo_sanguineo <- c(rep(&quot;A&quot;,150), rep(&quot;B&quot;,75), rep(&quot;AB&quot;,25), rep(&quot;O&quot;,250))&quot;,&quot;tabla <- table(grupo_sanguineo)&quot;,&quot;frec_rel <- prop.table(tabla)   # frecuencias relativas&quot;,&quot;frec_rel&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Tipos de variables en fisioterapia</span></span>
@@ -1471,7 +1471,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </section>
 <section id="medidas-de-posición" class="slide level2 center">
 <h2>Medidas de posición</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;x <- c(125, 132, 128, 135, 130, 126, 131, 129)&quot;,&quot;&quot;,&quot;# Tendencia central&quot;,&quot;mean(x)        # Media aritmética&quot;,&quot;median(x)      # Mediana&quot;,&quot;# Moda (manual)&quot;,&quot;tabla_freq <- table(x)&quot;,&quot;moda <- as.numeric(names(tabla_freq[tabla_freq == max(tabla_freq)]))&quot;,&quot;&quot;,&quot;# Posición&quot;,&quot;quantile(x, probs = c(0.25, 0.50, 0.75))  # Q1, Q2, Q3&quot;,&quot;summary(x)     # Min, Q1, Mediana, Media, Q3, Max&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">132</span>, <span class="dv">128</span>, <span class="dv">135</span>, <span class="dv">130</span>, <span class="dv">126</span>, <span class="dv">131</span>, <span class="dv">129</span>)</span>
@@ -1491,7 +1491,7 @@ N_k = \sum_{j=1}^{k} n_j = n
 </section>
 <section id="visualización" class="slide level2 center">
 <h2>Visualización</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Histograma&quot;,&quot;hist(x, col = &quot;steelblue&quot;, border = &quot;white&quot;, main = &quot;Histograma&quot;, xlab = &quot;Valor&quot;)&quot;,&quot;&quot;,&quot;# Diagrama de barras&quot;,&quot;barplot(tabla, col = c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;,&quot;seagreen&quot;), main = &quot;Barras&quot;)&quot;,&quot;&quot;,&quot;# Diagrama de sectores&quot;,&quot;pie(tabla, col = c(&quot;steelblue&quot;,&quot;coral&quot;,&quot;gold&quot;,&quot;seagreen&quot;), main = &quot;Sectores&quot;)&quot;,&quot;&quot;,&quot;# Boxplot comparativo&quot;,&quot;g1 <- rnorm(50, 170, 10); g2 <- rnorm(50, 180, 15)&quot;,&quot;boxplot(g1, g2, names = c(&quot;Grupo 1&quot;,&quot;Grupo 2&quot;), col = c(&quot;steelblue&quot;,&quot;coral&quot;))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Histograma</span></span>

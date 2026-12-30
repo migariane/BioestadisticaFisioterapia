@@ -1001,7 +1001,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;trat <- matrix(c(7,28,115,15,20,85,10,30,90,5,40,115), nrow=4, byrow=TRUE)&quot;,&quot;round(chisq.test(trat)$expected, 2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>trat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">7</span>,<span class="dv">28</span>,<span class="dv">115</span>,<span class="dv">15</span>,<span class="dv">20</span>,<span class="dv">85</span>,<span class="dv">10</span>,<span class="dv">30</span>,<span class="dv">90</span>,<span class="dv">5</span>,<span class="dv">40</span>,<span class="dv">115</span>), <span class="at">nrow=</span><span class="dv">4</span>, <span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
@@ -1019,7 +1019,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 <section id="visualización-del-test-chi2-observado-vs-esperado" class="slide level2 center">
 <h2>Visualización del test <span class="math inline">\(\chi^2\)</span> — Observado vs esperado</h2>
 <p><strong>4 tratamientos de fisioterapia × Estado del paciente:</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;O <- matrix(c(7,28,115, 15,20,85, 10,30,90, 5,40,115), nrow=4, byrow=TRUE)&quot;,&quot;E <- matrix(c(9.91,31.61,108.48, 7.93,25.29,86.79, 8.59,27.39,94.02, 10.57,33.71,115.71), nrow=4, byrow=TRUE)&quot;,&quot;&quot;,&quot;par(mfrow=c(2,2), mar=c(4,4,3,1))&quot;,&quot;for(i in 1:4){&quot;,&quot;  barplot(rbind(O[i,], E[i,]), beside=TRUE, names=c(&quot;Peor&quot;,&quot;Igual&quot;,&quot;Mejor&quot;),&quot;,&quot;          col=c(&quot;steelblue&quot;,&quot;coral&quot;), main=paste(&quot;Tratamiento&quot;,i),&quot;,&quot;          ylab=&quot;Frecuencia&quot;, ylim=c(0,120), legend=c(&quot;Observado&quot;,&quot;Esperado&quot;))&quot;,&quot;}&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>O <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">7</span>,<span class="dv">28</span>,<span class="dv">115</span>, <span class="dv">15</span>,<span class="dv">20</span>,<span class="dv">85</span>, <span class="dv">10</span>,<span class="dv">30</span>,<span class="dv">90</span>, <span class="dv">5</span>,<span class="dv">40</span>,<span class="dv">115</span>), <span class="at">nrow=</span><span class="dv">4</span>, <span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
@@ -1080,7 +1080,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
                      &amp;+ \frac{(115-115.71)^2}{115.71} = 13.87
 \end{aligned}
 \]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;chi <- chisq.test(trat)&quot;,&quot;cat(&quot;χ²exp =&quot;, round(chi$statistic,2), &quot;| gl =&quot;, chi$parameter,&quot;,&quot;    &quot;| P =&quot;, round(chi$p.value,4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a aria-hidden="true" tabindex="-1"></a>chi <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(trat)</span>
@@ -1095,7 +1095,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 </section>
 <section id="distribución-chi2-visualización-del-contraste" class="slide level2 center">
 <h2>Distribución <span class="math inline">\(\chi^2\)</span> — Visualización del contraste</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;gl <- 6&quot;,&quot;chi_exp <- 13.87&quot;,&quot;chi_crit <- qchisq(0.95, gl)&quot;,&quot;p_val <- round(1 - pchisq(chi_exp, gl), 4)&quot;,&quot;&quot;,&quot;curve(dchisq(x, gl), 0, 22, lwd = 3, col = &quot;steelblue&quot;,&quot;,&quot;      main = &quot;Distribución Chi-cuadrado con gl = 6&quot;,&quot;,&quot;      xlab = &quot;Chi-cuadrado&quot;, ylab = &quot;Densidad&quot;)&quot;,&quot;abline(v = chi_crit, col = &quot;darkgreen&quot;, lwd = 2.5, lty = 2)&quot;,&quot;abline(v = chi_exp, col = &quot;coral&quot;, lwd = 3)&quot;,&quot;# Región de rechazo&quot;,&quot;xr <- seq(chi_crit, 22, 0.01)&quot;,&quot;yr <- dchisq(xr, gl)&quot;,&quot;polygon(c(xr, rev(xr)), c(yr, rep(0, length(yr))),&quot;,&quot;        col = rgb(0.9, 0.3, 0.2, 0.3), border = NA)&quot;,&quot;# Etiquetas&quot;,&quot;text(chi_crit + 1.5, dchisq(chi_crit, gl) + 0.01,&quot;,&quot;     &quot;Chi-crit = 12.59&quot;, col = &quot;darkgreen&quot;, font = 2)&quot;,&quot;text(chi_exp, dchisq(chi_exp, gl) + 0.015,&quot;,&quot;     paste0(&quot;Chi2 = &quot;, chi_exp, &quot;\nP = &quot;, p_val), col = &quot;coral&quot;, font = 2)&quot;,&quot;legend(&quot;topright&quot;, c(&quot;Región de rechazo (alfa = 0.05)&quot;, &quot;Valor crítico&quot;, &quot;Chi2 observado&quot;),&quot;,&quot;       fill = c(rgb(0.9, 0.3, 0.2, 0.3), NA, NA),&quot;,&quot;       border = c(NA, &quot;darkgreen&quot;, &quot;coral&quot;),&quot;,&quot;       lty = c(NA, 2, 1), lwd = c(NA, 2.5, 3),&quot;,&quot;       col = c(NA, &quot;darkgreen&quot;, &quot;coral&quot;), bty = &quot;n&quot;, cex = 0.8)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>gl <span class="ot">&lt;-</span> <span class="dv">6</span></span>
@@ -1242,7 +1242,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 <li><span class="math inline">\(|R_{ij}| &gt; 1.96\)</span> → celda con contribución <strong>significativa</strong> (<span class="math inline">\(\alpha = 0.05\)</span>)</li>
 <li><span class="math inline">\(|R_{ij}| &gt; 2.58\)</span> → celda con contribución <strong>muy significativa</strong> (<span class="math inline">\(\alpha = 0.01\)</span>)</li>
 </ul>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;chi <- chisq.test(trat)&quot;,&quot;round(chi$stdres, 2)&quot;,&quot;# Visualización: heatmap de residuos&quot;,&quot;par(mfrow=c(1,1), mar=c(5,5,4,2))&quot;,&quot;sr <- chi$stdres&quot;,&quot;# Invertir filas para que coincida con el orden visual&quot;,&quot;image(1:ncol(sr), 1:nrow(sr), t(sr[nrow(sr):1,]),&quot;,&quot;      col=colorRampPalette(c(&quot;darkgreen&quot;,&quot;white&quot;,&quot;coral&quot;))(100),&quot;,&quot;      main=&quot;Residuos Estandarizados&quot;, xlab=&quot;&quot;, ylab=&quot;&quot;, xaxt=&quot;n&quot;, yaxt=&quot;n&quot;)&quot;,&quot;axis(1, at=1:ncol(sr), labels=colnames(sr), las=2, cex.axis=0.8)&quot;,&quot;axis(2, at=nrow(sr):1, labels=rownames(sr), las=2, cex.axis=0.8)&quot;,&quot;for(i in 1:nrow(sr))&quot;,&quot;  for(j in 1:ncol(sr))&quot;,&quot;    text(j, nrow(sr)-i+1, round(sr[i,j],1), &quot;,&quot;         col=ifelse(abs(sr[i,j])>2,&quot;white&quot;,&quot;black&quot;), font=2, cex=0.85)&quot;,&quot;&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a aria-hidden="true" tabindex="-1"></a>chi <span class="ot">&lt;-</span> <span class="fu">chisq.test</span>(trat)</span>
@@ -1326,7 +1326,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 </table>
 <p><strong><span class="math inline">\(H_0\)</span>:</strong> Naturaleza y localización son <strong>independientes</strong></p>
 <p><strong><span class="math inline">\(H_1\)</span>:</strong> Naturaleza y localización están <strong>asociadas</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;tumor <- matrix(c(23,9,6,21,4,3,34,24,17), nrow=3, byrow=TRUE)&quot;,&quot;chi2 <- chisq.test(tumor)&quot;,&quot;cat(&quot;χ²exp =&quot;, round(chi2$statistic,2), &quot;| gl =&quot;, chi2$parameter,&quot;,&quot;    &quot;| P =&quot;, round(chi2$p.value,4))&quot;,&quot;# χ²exp = 7.84, gl = 4, P = 0.0975 → No significativo (pero hay indicios)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>tumor <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">23</span>,<span class="dv">9</span>,<span class="dv">6</span>,<span class="dv">21</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">34</span>,<span class="dv">24</span>,<span class="dv">17</span>), <span class="at">nrow=</span><span class="dv">3</span>, <span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
@@ -1503,7 +1503,7 @@ E_{ij} &amp;= \frac{F_i \times C_j}{T} \\[4pt]
 <p><span class="math display">\[\chi^2_{\text{exp}} = \frac{(|20 \times 294 - 26 \times 60| - 200)^2 \times 400}{46 \times 354 \times 80 \times 320}\]</span></p>
 <p><span class="math display">\[= \frac{(4320 - 200)^2 \times 400}{46 \times 354 \times 80 \times 320} = \frac{(4120)^2 \times 400}{416,870,400} = 16.29\]</span></p>
 <p><strong>Sin corrección (Pearson):</strong> <span class="math inline">\(\chi^2 = 17.91\)</span>. La corrección reduce el estadístico y aumenta ligeramente el P-valor.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;tabla <- matrix(c(20,26,60,294), nrow=2)&quot;,&quot;chi_yates  <- chisq.test(tabla, correct=TRUE)&quot;,&quot;chi_pearson <- chisq.test(tabla, correct=FALSE)&quot;,&quot;cat(&quot;Yates: χ² =&quot;, round(chi_yates$statistic,2), &quot;| P =&quot;, format(chi_yates$p.value, digits=4))&quot;,&quot;cat(&quot;\nPearson: χ² =&quot;, round(chi_pearson$statistic,2), &quot;| P =&quot;, format(chi_pearson$p.value, digits=4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">20</span>,<span class="dv">26</span>,<span class="dv">60</span>,<span class="dv">294</span>), <span class="at">nrow=</span><span class="dv">2</span>)</span>
@@ -1558,7 +1558,7 @@ Pearson: χ² = 17.91 | P = 2.319e-05</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow=c(1,3), mar=c(4,4,3,1))&quot;,&quot;# DR&quot;,&quot;p1<-20/80; p2<-26/320&quot;,&quot;barplot(c(p1,p2)*100, names=c(&quot;Fumadoras&quot;,&quot;No fumadoras&quot;), col=c(&quot;coral&quot;,&quot;steelblue&quot;),&quot;,&quot;        main=paste0(&quot;DR = &quot;,round(p1-p2,3),&quot;\n(&quot;,round((p1-p2)*100,1),&quot; pp de diferencia)&quot;),&quot;,&quot;        ylab=&quot;% Bajo Peso&quot;, ylim=c(0,30))&quot;,&quot;# RR = 3.08&quot;,&quot;barplot(c(p1,p2)*100, names=c(&quot;Fumadoras&quot;,&quot;No fumadoras&quot;), col=c(&quot;coral&quot;,&quot;steelblue&quot;),&quot;,&quot;        main=paste0(&quot;RR = p1/p2 = &quot;,round(p1/p2,2),&quot;\n(3x mas riesgo)&quot;),&quot;,&quot;        ylab=&quot;% Bajo Peso&quot;, ylim=c(0,30))&quot;,&quot;# OR = 3.77&quot;,&quot;barplot(c(p1,p2)*100, names=c(&quot;Fumadoras&quot;,&quot;No fumadoras&quot;), col=c(&quot;coral&quot;,&quot;steelblue&quot;),&quot;,&quot;        main=paste0(&quot;OR = &quot;,round((20*294)/(26*60),2),&quot;\n(odds 3.77x mayor)&quot;),&quot;,&quot;        ylab=&quot;% Bajo Peso&quot;, ylim=c(0,30))&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>), <span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
@@ -1611,7 +1611,7 @@ Pearson: χ² = 17.91 | P = 2.319e-05</code></pre>
 </section>
 <section id="medidas-de-asociación-cálculo-en-el-ejemplo" class="slide level2 center">
 <h2>Medidas de asociación — Cálculo en el ejemplo</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;O11<-20; O12<-26; O21<-60; O22<-294; C1<-80; C2<-320&quot;,&quot;d  <- O11/C1 - O12/C2&quot;,&quot;R  <- (O11/C1) / (O12/C2)&quot;,&quot;O  <- (O11*O22)/(O12*O21)&quot;,&quot;cat(&quot;Riesgo Absoluto d =&quot;, round(d,3),&quot;,&quot;    &quot;\nRiesgo Relativo R =&quot;, round(R,3),&quot;,&quot;    &quot;\nOdds Ratio      O =&quot;, round(O,3))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a aria-hidden="true" tabindex="-1"></a>O11<span class="ot">&lt;-</span><span class="dv">20</span>; O12<span class="ot">&lt;-</span><span class="dv">26</span>; O21<span class="ot">&lt;-</span><span class="dv">60</span>; O22<span class="ot">&lt;-</span><span class="dv">294</span>; C1<span class="ot">&lt;-</span><span class="dv">80</span>; C2<span class="ot">&lt;-</span><span class="dv">320</span></span>
@@ -1645,7 +1645,7 @@ Odds Ratio      O = 3.769</code></pre>
 </section>
 <section id="visualización-de-las-medidas-de-asociación" class="slide level2 center">
 <h2>Visualización de las medidas de asociación</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Forest plot de las medidas de asociación con IC 95%&quot;,&quot;medidas <- c(&quot;DR (Riesgo Absoluto)&quot;, &quot;RR (Riesgo Relativo)&quot;, &quot;OR (Odds Ratio)&quot;)&quot;,&quot;estimador <- c(0.169, 3.08, 3.77)&quot;,&quot;ic_inf <- c(0.069, 1.813, 1.976)&quot;,&quot;ic_sup <- c(0.268, 5.222, 7.189)&quot;,&quot;valor_nulo <- c(0, 1, 1)&quot;,&quot;colores <- c(&quot;#2980b9&quot;, &quot;#27ae60&quot;, &quot;coral&quot;)&quot;,&quot;&quot;,&quot;par(mar = c(5, 10, 3, 2))&quot;,&quot;plot(estimador, 3:1, pch = 19, cex = 2, col = colores,&quot;,&quot;     xlim = c(-0.3, 8), ylim = c(0.5, 3.5), yaxt = &quot;n&quot;,&quot;,&quot;     xlab = &quot;Estimador (escala logarítmica para RR/OR)&quot;, ylab = &quot;&quot;,&quot;,&quot;     main = &quot;Medidas de Asociación con IC 95%\n(Tabaquismo → Bajo Peso al Nacer)&quot;,&quot;,&quot;     log = &quot;&quot;)&quot;,&quot;axis(2, at = 3:1, labels = medidas, las = 1, cex.axis = 0.9)&quot;,&quot;# Intervalos de confianza&quot;,&quot;for(i in 1:3) {&quot;,&quot;  lines(c(ic_inf[i], ic_sup[i]), c(3-i+1, 3-i+1), lwd = 3, col = colores[i])&quot;,&quot;  points(ic_inf[i], 3-i+1, pch = &quot;|&quot;, cex = 1.2, col = colores[i])&quot;,&quot;  points(ic_sup[i], 3-i+1, pch = &quot;|&quot;, cex = 1.2, col = colores[i])&quot;,&quot;}&quot;,&quot;# Líneas de valor nulo&quot;,&quot;abline(v = 0, lty = 3, col = &quot;grey50&quot;, lwd = 2)&quot;,&quot;text(0.9, 3.2, &quot;Valor nulo\n(DR=0)&quot;, col = &quot;grey50&quot;, cex = 0.7)&quot;,&quot;abline(v = 1, lty = 3, col = &quot;grey50&quot;, lwd = 2)&quot;,&quot;text(1.6, 1.7, &quot;Valor nulo\n(RR/OR=1)&quot;, col = &quot;grey50&quot;, cex = 0.7)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Forest plot de las medidas de asociación con IC 95%</span></span>
@@ -1815,7 +1815,7 @@ Odds Ratio      O = 3.769</code></pre>
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n12<-15; n21<-31&quot;,&quot;z_exp <- (abs(n12-n21)-1)/sqrt(n12+n21)&quot;,&quot;P <- 2*(1-pnorm(z_exp))&quot;,&quot;cat(&quot;zexp =&quot;, round(z_exp,3), &quot;| P =&quot;, round(P,4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a aria-hidden="true" tabindex="-1"></a>n12<span class="ot">&lt;-</span><span class="dv">15</span>; n21<span class="ot">&lt;-</span><span class="dv">31</span></span>
@@ -1835,7 +1835,7 @@ Odds Ratio      O = 3.769</code></pre>
 <p><span class="math inline">\(\hat{p}_B = \frac{38+31}{166} = 0.416\)</span> (41.6% responden a terapia B)</p>
 <p><strong>Diferencia estimada:</strong> <span class="math inline">\(\hat{p}_A - \hat{p}_B = -0.096\)</span> (−9.6 puntos porcentuales)</p>
 <p><strong>IC 95% para la diferencia (Agresti-Min):</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;n<-166; n12<-15; n21<-31; z_a<-qnorm(0.975)&quot;,&quot;d <- (n12-n21)/n&quot;,&quot;se <- sqrt((n12+n21) - (n12-n21)^2/n) / n&quot;,&quot;IC <- c(d - z_a*se, d + z_a*se)&quot;,&quot;cat(&quot;Diferencia =&quot;, round(d,4), &quot;| IC95% = (&quot;, round(IC[1],4), &quot;,&quot;, round(IC[2],4), &quot;)&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="dv">166</span>; n12<span class="ot">&lt;-</span><span class="dv">15</span>; n21<span class="ot">&lt;-</span><span class="dv">31</span>; z_a<span class="ot">&lt;-</span><span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
@@ -2210,7 +2210,7 @@ Odds Ratio      O = 3.769</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;matriz <- matrix(c(8, 2, 3, 7), nrow=2, byrow=TRUE)&quot;,&quot;rownames(matriz) <- c(&quot;Terapia&quot;, &quot;Control&quot;)&quot;,&quot;colnames(matriz) <- c(&quot;Mejoría&quot;, &quot;No mejoría&quot;)&quot;,&quot;# Chi-cuadrado: frecuencias esperadas&quot;,&quot;cat(&quot;Frecuencias esperadas:\n&quot;); print(round(chisq.test(matriz)$expected, 1))&quot;,&quot;# Fisher exact test&quot;,&quot;fisher.test(matriz)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a>matriz <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">7</span>), <span class="at">nrow=</span><span class="dv">2</span>, <span class="at">byrow=</span><span class="cn">TRUE</span>)</span>
@@ -2293,7 +2293,7 @@ P(\text{tabla}) = \frac{\binom{a+b}{a}\binom{c+d}{c}}{\binom{n}{a+c}} = \frac{(a
 <li><strong>Suma</strong> las probabilidades de las tablas con efecto <span class="math inline">\(\geq\)</span> al observado</li>
 <li><strong>Devuelve la suma</strong> → ese es el P-valor exacto</li>
 </ol>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Ilustración conceptual: todas las tablas posibles con los mismos márgenes&quot;,&quot;# fisher.test() hace esto internamente:&quot;,&quot;# Tabla más extrema a favor de terapia: 10 mejoría / 0 no; Control 1 / 9&quot;,&quot;# Tabla más extrema a favor de control:  1 mejoría / 9 no; Control 10 / 0&quot;,&quot;# La nuestra:                              8 mejoría / 2 no; Control 3 / 7&quot;,&quot;# P-valor = P(nuestra tabla) + P(tablas aún más extremas)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Ilustración conceptual: todas las tablas posibles con los mismos márgenes</span></span>
@@ -2341,7 +2341,7 @@ P(\text{tabla}) = \frac{\binom{a+b}{a}\binom{c+d}{c}}{\binom{n}{a+c}} = \frac{(a
 </tbody>
 </table>
 <p><strong>Ejemplo:</strong> Electroterapia: 60% mejoría. Ejercicio solo: 36% mejoría.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;p1 <- 0.60; p2 <- 0.36&quot;,&quot;DR <- p1 - p2&quot;,&quot;NNT <- 1 / abs(DR)&quot;,&quot;cat(&quot;DR =&quot;, round(DR, 3), &quot;\nNNT =&quot;, round(NNT, 1),&quot;,&quot;    &quot;\n→ Necesitas tratar&quot;, ceiling(NNT), &quot;pacientes con electroterapia&quot;,&quot;,&quot;    &quot;\n  para que 1 adicional mejore respecto a ejercicio solo&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fl">0.60</span>; p2 <span class="ot">&lt;-</span> <span class="fl">0.36</span></span>
@@ -2398,7 +2398,7 @@ NNT = 4.2
 <section id="paradoja-de-simpson-ejemplo-visual-en-fisioterapia" class="slide level2 center">
 <h2>Paradoja de Simpson — Ejemplo visual en fisioterapia</h2>
 <p><strong>Contexto:</strong> Dos fisioterapeutas (A y B) tratan pacientes con lumbalgia. Comparan sus tasas de éxito.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;par(mfrow = c(1, 3), mar = c(4, 4, 3.5, 1))&quot;,&quot;&quot;,&quot;# --- Datos ---&quot;,&quot;# Agregado: A: 160/200 = 80%, B: 90/100 = 90%&quot;,&quot;# Estratificado por gravedad:&quot;,&quot;# Leves:  A = 155/160 (96.9%), B = 85/90 (94.4%)&quot;,&quot;# Graves: A =   5/40  (12.5%), B =  5/10 (50.0%)&quot;,&quot;&quot;,&quot;# Panel 1: Datos agregados&quot;,&quot;bp1 <- barplot(c(80, 90), names = c(&quot;Fisio A&quot;, &quot;Fisio B&quot;),&quot;,&quot;               col = c(&quot;#3498db&quot;, &quot;coral&quot;), ylim = c(0, 100),&quot;,&quot;               main = &quot;Datos Agregados&quot;, ylab = &quot;% Éxito&quot;,&quot;,&quot;               cex.main = 1.1, cex.axis = 0.9)&quot;,&quot;text(bp1, c(80, 90) + 4, labels = c(&quot;160/200\n(80%)&quot;, &quot;90/100\n(90%)&quot;),&quot;,&quot;     cex = 0.85, font = 2)&quot;,&quot;mtext(&quot;→ B parece mejor&quot;, side = 1, line = 2.5, cex = 0.8, col = &quot;coral&quot;, font = 2)&quot;,&quot;&quot;,&quot;# Panel 2: Leves&quot;,&quot;bp2 <- barplot(c(96.9, 94.4), names = c(&quot;Fisio A\n(n=160)&quot;, &quot;Fisio B\n(n=90)&quot;),&quot;,&quot;               col = c(&quot;#3498db&quot;, &quot;coral&quot;), ylim = c(0, 100),&quot;,&quot;               main = &quot;Casos LEVES&quot;, ylab = &quot;% Éxito&quot;,&quot;,&quot;               cex.main = 1.1, cex.axis = 0.9)&quot;,&quot;text(bp2, c(96.9, 94.4) + 4, labels = c(&quot;155/160\n(96.9%)&quot;, &quot;85/90\n(94.4%)&quot;),&quot;,&quot;     cex = 0.85, font = 2)&quot;,&quot;mtext(&quot;→ A ligeramente mejor&quot;, side = 1, line = 2.5, cex = 0.8, col = &quot;#3498db&quot;, font = 2)&quot;,&quot;&quot;,&quot;# Panel 3: Graves&quot;,&quot;bp3 <- barplot(c(12.5, 50), names = c(&quot;Fisio A\n(n=40)&quot;, &quot;Fisio B\n(n=10)&quot;),&quot;,&quot;               col = c(&quot;#3498db&quot;, &quot;coral&quot;), ylim = c(0, 100),&quot;,&quot;               main = &quot;Casos GRAVES&quot;, ylab = &quot;% Éxito&quot;,&quot;,&quot;               cex.main = 1.1, cex.axis = 0.9)&quot;,&quot;text(bp3, c(12.5, 50) + 4, labels = c(&quot;5/40\n(12.5%)&quot;, &quot;5/10\n(50.0%)&quot;),&quot;,&quot;     cex = 0.85, font = 2)&quot;,&quot;mtext(&quot;→ B mejor, pero solo 10 casos&quot;, side = 1, line = 2.5, cex = 0.8, col = &quot;coral&quot;, font = 2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="fl">3.5</span>, <span class="dv">1</span>))</span>
@@ -2675,7 +2675,7 @@ La odds de bajo peso es 3.77 veces mayor en madres fumadoras.</code></pre>
 <li>Terapia manual tiene 2.33× más odds de mejorar. <span class="math inline">\(P &lt; 0.05\)</span> → significativo</li>
 <li><span class="math inline">\(\chi^2\)</span> de Pearson (frecuencias esperadas <span class="math inline">\(&gt; 5\)</span>)</li>
 </ol>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;tabla <- matrix(c(35, 25, 15, 25), nrow=2,&quot;,&quot;                dimnames=list(c(&quot;Manual&quot;,&quot;Ejercicio&quot;), c(&quot;Mejoría&quot;,&quot;No mejoria&quot;)))&quot;,&quot;chi <- chisq.test(tabla, correct=FALSE)&quot;,&quot;OR <- 35*25/(15*25)&quot;,&quot;&quot;,&quot;par(mfrow=c(1,2), mar=c(4,4,4,1))&quot;,&quot;# Panel 1: Barras agrupadas&quot;,&quot;barplot(tabla, beside=TRUE, col=c(&quot;steelblue&quot;,&quot;coral&quot;),&quot;,&quot;        main=paste0(&quot;OR = &quot;, round(OR,2)), ylab=&quot;Frecuencia&quot;, ylim=c(0,40))&quot;,&quot;legend(&quot;topright&quot;, c(&quot;Manual&quot;,&quot;Ejercicio&quot;), fill=c(&quot;steelblue&quot;,&quot;coral&quot;), bty=&quot;n&quot;, cex=0.8)&quot;,&quot;# Panel 2: Mosaic&quot;,&quot;mosaicplot(t(tabla), main=&quot;Mosaic: Tipo × Mejoría&quot;, color=c(&quot;coral&quot;,&quot;steelblue&quot;))&quot;,&quot;par(mfrow=c(1,1))&quot;,&quot;&quot;,&quot;cat(&quot;OR =&quot;, round(OR,2), &quot;χ² =&quot;, round(chi$statistic,2),&quot;,&quot;    &quot;gl =&quot;, chi$parameter, &quot;P =&quot;, round(chi$p.value,4))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-hidden="true" tabindex="-1"></a>tabla <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">35</span>, <span class="dv">25</span>, <span class="dv">15</span>, <span class="dv">25</span>), <span class="at">nrow=</span><span class="dv">2</span>,</span>
@@ -2723,7 +2723,7 @@ La odds de bajo peso es 3.77 veces mayor en madres fumadoras.</code></pre>
 </section>
 <section id="test-χ²-de-independencia" class="slide level2 center">
 <h2>Test χ² de independencia</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Tabla de contingencia&quot;,&quot;trat <- matrix(c(49, 28, 14, 6, 3, 1,&quot;,&quot;                 42, 33, 21, 9, 6, 2,&quot;,&quot;                 40, 35, 28, 12, 8, 4),&quot;,&quot;               nrow = 3, byrow = TRUE,&quot;,&quot;               dimnames = list(&quot;,&quot;                 c(&quot;Fisioterapia Manual&quot;, &quot;Ejercicio&quot;, &quot;Combinado&quot;),&quot;,&quot;                 c(&quot;Muy mejor&quot;, &quot;Mejor&quot;, &quot;Igual&quot;, &quot;Peor&quot;, &quot;Muy peor&quot;, &quot;Sin cambio&quot;)))&quot;,&quot;&quot;,&quot;# Test χ²&quot;,&quot;chi <- chisq.test(trat)&quot;,&quot;chi$expected                              # Frecuencias esperadas&quot;,&quot;chi$stdres                                # Residuos estandarizados&quot;,&quot;&quot;,&quot;# Con corrección de continuidad (2×2)&quot;,&quot;tabla_2x2 <- matrix(c(49, 42, 28, 33), nrow = 2)&quot;,&quot;chisq.test(tabla_2x2, correct = TRUE)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Tabla de contingencia</span></span>
@@ -2748,7 +2748,7 @@ La odds de bajo peso es 3.77 veces mayor en madres fumadoras.</code></pre>
 </section>
 <section id="medidas-de-asociación" class="slide level2 center">
 <h2>Medidas de asociación</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# OR, RR, DR desde tabla 2×2&quot;,&quot;a <- 35; b <- 15; c <- 25; d <- 25&quot;,&quot;OR <- (a * d) / (b * c)&quot;,&quot;RR <- (a / (a + b)) / (c / (c + d))&quot;,&quot;DR <- a/(a+b) - c/(c+d)&quot;,&quot;&quot;,&quot;# Con BioEstatR&quot;,&quot;library(BioEstatR)&quot;,&quot;tabla2x2(o = matrix(c(35, 15, 25, 25), nrow = 2))  # OR + IC&quot;,&quot;&quot;,&quot;# NNT&quot;,&quot;NNT <- 1 / DR&quot;,&quot;cat(&quot;OR =&quot;, round(OR, 2), &quot;DR =&quot;, round(DR, 3), &quot;NNT =&quot;, round(NNT, 1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># OR, RR, DR desde tabla 2×2</span></span>
@@ -2769,7 +2769,7 @@ La odds de bajo peso es 3.77 veces mayor en madres fumadoras.</code></pre>
 </section>
 <section id="test-exacto-de-fisher" class="slide level2 center">
 <h2>Test exacto de Fisher</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Para tablas con frecuencias esperadas < 5&quot;,&quot;matriz <- matrix(c(2, 8, 6, 4), nrow = 2)&quot;,&quot;fisher.test(matriz)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Para tablas con frecuencias esperadas &lt; 5</span></span>
@@ -2780,7 +2780,7 @@ La odds de bajo peso es 3.77 veces mayor en madres fumadoras.</code></pre>
 </section>
 <section id="test-de-mcnemar" class="slide level2 smaller scrollable">
 <h2>Test de McNemar</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Datos apareados (antes/después)&quot;,&quot;# n11=ambos+, n12=solo antes+, n21=solo después+, n22=ambos-&quot;,&quot;mcnemar.test(matrix(c(38, 15, 31, 82), nrow = 2))&quot;,&quot;&quot;,&quot;# Con BioEstatR&quot;,&quot;library(BioEstatR)&quot;,&quot;testmcnemar(n11 = 38, n12 = 15, n21 = 31, n22 = 82)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Datos apareados (antes/después)</span></span>

@@ -474,7 +474,7 @@
 <p><span class="math display">\[H_0: \sigma_1^2 = \sigma_2^2 \qquad F_{\text{exp}} = \frac{s_1^2}{s_2^2} \sim F_{n_1-1,\ n_2-1}\]</span></p>
 <p>Si <span class="math inline">\(H_0\)</span> es cierta, <span class="math inline">\(F_{\text{exp}}\)</span> debe ser <strong>próximo a 1</strong>.</p>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;g1<-c(125,132,128,135,130,126); g2<-c(140,148,142,155,138,150,145)&quot;,&quot;var.test(g1, g2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">125</span>,<span class="dv">132</span>,<span class="dv">128</span>,<span class="dv">135</span>,<span class="dv">130</span>,<span class="dv">126</span>); g2<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">140</span>,<span class="dv">148</span>,<span class="dv">142</span>,<span class="dv">155</span>,<span class="dv">138</span>,<span class="dv">150</span>,<span class="dv">145</span>)</span>
@@ -546,7 +546,7 @@ ratio of variances
 <p><span class="math display">\[t = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}} \sim t_{\nu}\]</span></p>
 <p><span class="math display">\[\nu \approx \frac{(s_1^2/n_1 + s_2^2/n_2)^2}{\frac{(s_1^2/n_1)^2}{n_1-1} + \frac{(s_2^2/n_2)^2}{n_2-1}}\]</span></p>
 </div></div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;g1<-c(125,132,128,135,130,126); g2<-c(140,148,142,155,138,150,145)&quot;,&quot;t.test(g1, g2)                     # Welch (recomendado — por defecto en R)&quot;,&quot;t.test(g1, g2, var.equal = TRUE)   # Student (solo si σ₁² = σ₂²)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a aria-hidden="true" tabindex="-1"></a>g1<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">125</span>,<span class="dv">132</span>,<span class="dv">128</span>,<span class="dv">135</span>,<span class="dv">130</span>,<span class="dv">126</span>); g2<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">140</span>,<span class="dv">148</span>,<span class="dv">142</span>,<span class="dv">155</span>,<span class="dv">138</span>,<span class="dv">150</span>,<span class="dv">145</span>)</span>
@@ -596,7 +596,7 @@ mean of x mean of y
 </div>
 <p><strong>Paso 1 — Hipótesis:</strong> <span class="math inline">\(H_0: \mu_1 = \mu_2\)</span> vs <span class="math inline">\(H_1: \mu_1 \neq \mu_2\)</span></p>
 <p><strong>Paso 2 — Comparar varianzas:</strong></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;Fexp <- (96/89)^2&quot;,&quot;cat(&quot;Fexp =&quot;, round(Fexp,3), &quot;| F0.10;(15,19) = 1.86 → Fexp < F teórica → varianzas homogéneas&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a aria-hidden="true" tabindex="-1"></a>Fexp <span class="ot">&lt;-</span> (<span class="dv">96</span><span class="sc">/</span><span class="dv">89</span>)<span class="sc">^</span><span class="dv">2</span></span>
@@ -625,7 +625,7 @@ mean of x mean of y
 </section>
 <section id="ejemplo-α-klotho-resolución-con-testt-de-bioestatr" class="slide level2 center">
 <h2>Ejemplo α-Klotho — resolución con <code>testt()</code> de BioEstatR</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;testt(m1 = 450, m2 = 380, n1 = 20, n2 = 16, s1 = 89, s2 = 96)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -708,7 +708,7 @@ texp = 2.245, gl = 31.11, p = 0.032 (bilateral)
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;x1 <- 450; x2 <- 380; s1 <- 89; s2 <- 96; n1 <- 20; n2 <- 16&quot;,&quot;sp <- sqrt(((n1-1)*s1^2 + (n2-1)*s2^2) / (n1+n2-2))&quot;,&quot;dc <- (x1 - x2) / sp&quot;,&quot;t_val <- (x1 - x2) / (sp * sqrt(1/n1 + 1/n2))&quot;,&quot;omega2 <- (t_val^2 - 1) / (t_val^2 + n1 + n2 - 1)&quot;,&quot;cat(&quot;s_p =&quot;, round(sp,1), &quot;\nd de Cohen =&quot;, round(dc,2),&quot;,&quot;    &quot;→&quot;, ifelse(abs(dc)>=0.8,&quot;GRANDE&quot;,ifelse(abs(dc)>=0.5,&quot;MEDIANO&quot;,&quot;PEQUEÑO&quot;)),&quot;,&quot;    &quot;\nOmega² =&quot;, round(omega2,3), &quot;→&quot;, round(omega2*100,1), &quot;% varianza explicada&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a aria-hidden="true" tabindex="-1"></a>x1 <span class="ot">&lt;-</span> <span class="dv">450</span>; x2 <span class="ot">&lt;-</span> <span class="dv">380</span>; s1 <span class="ot">&lt;-</span> <span class="dv">89</span>; s2 <span class="ot">&lt;-</span> <span class="dv">96</span>; n1 <span class="ot">&lt;-</span> <span class="dv">20</span>; n2 <span class="ot">&lt;-</span> <span class="dv">16</span></span>
@@ -760,7 +760,7 @@ Omega² = 0.103 → 10.3 % varianza explicada</code></pre>
 </div>
 </div>
 <p><code>testt()</code> y <code>testp()</code> de BioEstatR automatizan todo esto con los argumentos <code>delta</code> y <code>potencia</code> (o <code>beta</code>):</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;testt(m1=..., m2=..., n1=..., n2=..., s1=..., s2=...,&quot;,&quot;      delta = 0.5, potencia = 0.90)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">testt</span>(<span class="at">m1=</span>..., <span class="at">m2=</span>..., <span class="at">n1=</span>..., <span class="at">n2=</span>..., <span class="at">s1=</span>..., <span class="at">s2=</span>...,</span>
@@ -778,7 +778,7 @@ Omega² = 0.103 → 10.3 % varianza explicada</code></pre>
 </ul>
 <p>¿Es fiable aceptar <span class="math inline">\(H_0\)</span> si se desea detectar <span class="math inline">\(\delta=0.5\)</span> con potencia 90%?</p>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;testt(m1 = 5.5, m2 = 6.1, n1 = 15, n2 = 11, s1 = 1.7, s2 = 1.5,&quot;,&quot;      delta = 0.5, potencia = 0.9)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -814,7 +814,7 @@ texp = 0.933, gl = 24, p = 0.360 (bilateral)
 <section id="estudio-de-fiabilidad-cálculo-numérico-paso-a-paso-en-r" class="slide level2 center">
 <h2>Estudio de fiabilidad — cálculo numérico paso a paso en R</h2>
 <p>Reproducimos el ejemplo anterior <strong>a mano</strong> (R base, sin BioEstatR) para ver de dónde salen los números:</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;# Datos: glucocorticoides (mg/24h) — varones vs mujeres&quot;,&quot;n1 <- 15; m1 <- 5.5; s1 <- 1.7&quot;,&quot;n2 <- 11; m2 <- 6.1; s2 <- 1.5&quot;,&quot;delta <- 0.5                 # diferencia mínima a detectar&quot;,&quot;alfa <- 0.05&quot;,&quot;potencia <- 0.90; beta <- 1 - potencia&quot;,&quot;&quot;,&quot;# 1) Homogeneidad de varianzas (test F de Snedecor)&quot;,&quot;Fexp <- (s1/s2)^2&quot;,&quot;Fcrit <- qf(1 - 0.10, n1-1, n2-1)&quot;,&quot;cat(sprintf(&quot;1) Test F: Fexp = %.3f ; F(0.10;14,10) = %.3f -> %s\n&quot;,&quot;,&quot;    Fexp, Fcrit, ifelse(Fexp < Fcrit, &quot;varianzas HOMOGÉNEAS (Student)&quot;,&quot;,&quot;                         &quot;varianzas distintas (Welch)&quot;)))&quot;,&quot;&quot;,&quot;# 2) Test de la diferencia de medias (Student, varianzas homogéneas)&quot;,&quot;sp2  <- ((n1-1)*s1^2 + (n2-1)*s2^2) / (n1+n2-2)   # varianza agrupada&quot;,&quot;SE   <- sqrt(sp2*(1/n1 + 1/n2))&quot;,&quot;gl   <- n1 + n2 - 2&quot;,&quot;t_st <- (m2 - m1)/SE&quot;,&quot;P_st <- 2*pt(-abs(t_st), gl)&quot;,&quot;cat(sprintf(&quot;2) Student: sp² = %.3f, SE = %.3f, texp = %.3f, gl = %d, P = %.3f\n&quot;,&quot;,&quot;    sp2, SE, t_st, gl, P_st))&quot;,&quot;&quot;,&quot;# 3) Fiabilidad: IC al (1 - 2·beta) = 80 % y comparación con ±delta&quot;,&quot;t_1b   <- qt(1 - beta, gl)                       # nivel crítico del IC de fiabilidad&quot;,&quot;IC_lo  <- (m2 - m1) - t_1b*SE&quot;,&quot;IC_hi  <- (m2 - m1) + t_1b*SE&quot;,&quot;cat(sprintf(&quot;3) IC 80%% = (%.3f, %.3f) ; ±delta = ±%.2f -> %s\n&quot;,&quot;,&quot;    IC_lo, IC_hi, delta,&quot;,&quot;    ifelse(IC_lo > -delta &amp; IC_hi < delta,&quot;,&quot;           &quot;IC DENTRO de ±delta -> decisión FIABLE&quot;,&quot;,&quot;           &quot;IC SOBREPASA ±delta -> decisión NO fiable&quot;)))&quot;,&quot;&quot;,&quot;# 4) Tamaño de muestra necesario&quot;,&quot;t_a     <- qt(1 - alfa/2, gl)                    # cuantil bilateral (α)&quot;,&quot;t_b     <- qt(1 - beta,   gl)                    # cuantil para la potencia&quot;,&quot;n_neces <- ceiling(2*sp2*((t_a + t_b)/delta)^2)&quot;,&quot;cat(sprintf(&quot;4) n ≥ 2·sp²·((t_α + t_1-β)/δ)² = %d casos por grupo\n&quot;, n_neces))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a aria-hidden="true" tabindex="-1"></a><span class="co"># Datos: glucocorticoides (mg/24h) — varones vs mujeres</span></span>
@@ -902,7 +902,7 @@ texp = 0.933, gl = 24, p = 0.360 (bilateral)
 <p><strong>Muestras apareadas (relacionadas):</strong> cada sujeto aporta <strong>dos mediciones</strong> (o dos sujetos se emparejan por características), de modo que las observaciones <strong>no son independientes</strong>: comparten al mismo individuo o a la misma pareja.</p>
 </div>
 <p><strong>¿Por qué aparear aumenta la potencia?</strong> Al trabajar con la <strong>diferencia</strong> <span class="math inline">\(d_i = x_{i,\text{después}} - x_{i,\text{antes}}\)</span>, la parte de variabilidad debida a “ser distinto entre sujetos” <strong>se cancela</strong> (cada paciente es su propio control). Queda solo la variabilidad del <strong>cambio</strong>, que es menor → más fácil detectar un efecto real.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;a<-c(7,8,6,9,7); d<-c(4,5,3,6,5)&quot;,&quot;plot(rep(1:2,each=5), c(a,d), pch=19, col=rep(1:5,2), cex=1.5,&quot;,&quot;     xaxt=&quot;n&quot;, xlim=c(0.5,2.5), xlab=&quot;&quot;, ylab=&quot;EVA-dolor&quot;,&quot;,&quot;     main=&quot;Datos Pareados: Antes vs Después (n=5)&quot;)&quot;,&quot;axis(1, at=1:2, labels=c(&quot;Antes&quot;,&quot;Después&quot;))&quot;,&quot;for(i in 1:5) lines(c(1,2), c(a[i],d[i]), col=i, lty=2)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a aria-hidden="true" tabindex="-1"></a>a<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">6</span>,<span class="dv">9</span>,<span class="dv">7</span>); d<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">6</span>,<span class="dv">5</span>)</span>
@@ -967,7 +967,7 @@ texp = 0.933, gl = 24, p = 0.360 (bilateral)
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;a<-c(7,8,6,9,7); d<-c(4,5,3,6,5)&quot;,&quot;t.test(d, a, paired=TRUE)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a aria-hidden="true" tabindex="-1"></a>a<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">7</span>,<span class="dv">8</span>,<span class="dv">6</span>,<span class="dv">9</span>,<span class="dv">7</span>); d<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">3</span>,<span class="dv">6</span>,<span class="dv">5</span>)</span>
@@ -988,7 +988,7 @@ mean difference
 </div>
 </div>
 <p><span class="math inline">\(\bar{d}=-2.8\)</span>, <span class="math inline">\(t=-14.0\)</span>, <span class="math inline">\(P&lt;0.001\)</span> → <strong>reducción significativa del dolor</strong>.</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;testt(m1 = a, m2 = d, par = TRUE)   # contraste: Media(m1) - Media(m2) = 0&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -1114,7 +1114,7 @@ mean difference
 </section>
 <section id="cálculo-de-los-tres-escenarios-en-r" class="slide level2 center">
 <h2>Cálculo de los tres escenarios en R</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;alfa <- 0.05; potencia <- 0.80&quot;,&quot;z_a <- qnorm(1 - alfa/2)     # 1.960&quot;,&quot;z_b <- qnorm(potencia)       # 0.842&quot;,&quot;K   <- (z_a + z_b)^2         # 7.85&quot;,&quot;&quot;,&quot;# A) 2 muestras independientes, varianzas homogéneas&quot;,&quot;sp2 <- 8492.32; delta <- 50&quot;,&quot;n_A <- ceiling(2*sp2*K/delta^2)&quot;,&quot;&quot;,&quot;# B) 2 muestras independientes, varianzas no homogéneas&quot;,&quot;s_menor <- 59; s_mayor <- 96; r <- s_mayor/s_menor&quot;,&quot;n_menor <- ceiling((r+1)*s_menor^2*K/delta^2)&quot;,&quot;n_mayor <- ceiling(r*n_menor)&quot;,&quot;&quot;,&quot;# C) Datos apareados&quot;,&quot;sd_d <- 16.67; delta_d <- 20&quot;,&quot;n_C <- ceiling(sd_d^2*K/delta_d^2)&quot;,&quot;&quot;,&quot;cat(&quot;A) Homogéneas  : n =&quot;, n_A, &quot;por grupo\n&quot;)&quot;,&quot;cat(&quot;B) No homogéneas: n_menor =&quot;, n_menor, &quot;, n_mayor =&quot;, n_mayor, &quot;\n&quot;)&quot;,&quot;cat(&quot;C) Pareadas    : n =&quot;, n_C, &quot;parejas\n&quot;)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a aria-hidden="true" tabindex="-1"></a>alfa <span class="ot">&lt;-</span> <span class="fl">0.05</span>; potencia <span class="ot">&lt;-</span> <span class="fl">0.80</span></span>
@@ -1182,7 +1182,7 @@ mean difference
 <p><span class="math display">\[\hat{p} = \frac{x_1+x_2}{n_1+n_2}\]</span> <span class="math display">\[Z = \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}} \sim N(0,1)\]</span></p>
 </div>
 <p><strong>Firma de <code>testp()</code></strong> (dos muestras independientes):</p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;testp(x1 = 45, n1 = 105, x2 = 15, n2 = 119)   # recuentos por grupo&quot;,&quot;testp(x1 = vec1, x2 = vec2)                     # dos vectores de datos&quot;,&quot;testp(x = respuesta, grupos = grupo, x0 = &quot;Sí&quot;) # variable + agrupación&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -1237,7 +1237,7 @@ mean difference
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="testp(x1 = 11, n1 = 36, x2 = 8, n2 = 40, delta = 0.10, potencia = 0.80)">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">testp</span>(<span class="at">x1 =</span> <span class="dv">11</span>, <span class="at">n1 =</span> <span class="dv">36</span>, <span class="at">x2 =</span> <span class="dv">8</span>, <span class="at">n2 =</span> <span class="dv">40</span>, <span class="at">delta =</span> <span class="fl">0.10</span>, <span class="at">potencia =</span> <span class="fl">0.80</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1300,7 +1300,7 @@ mean difference
 <p><span class="math inline">\(\delta = 0.20\)</span>, <span class="math inline">\(\alpha = 0.05\)</span>, potencia <span class="math inline">\(1-\beta = 80\%\)</span></p>
 </div>
 <p><span class="math display">\[n = \frac{(1.96 + 0.842)^2 \times (0.21 + 0.25)}{0.20^2} = \frac{7.85 \times 0.46}{0.04} = 90.3\]</span> <span class="math display">\[\to \mathbf{91 \text{ por grupo}}\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;p1<-0.30; p2<-0.50; delta<-p1-p2&quot;,&quot;z_a<-qnorm(0.975); z_b<-qnorm(0.80)&quot;,&quot;n<-ceiling((z_a+z_b)^2*(p1*(1-p1)+p2*(1-p2))/delta^2)&quot;,&quot;n_cpc<-ceiling(n/4*(1+sqrt(1+4/(n*abs(delta))))^2)&quot;,&quot;n_cons<-ceiling((z_a+z_b)^2/(2*delta^2))&quot;,&quot;cat(&quot;n (sin cpc)            =&quot;, n, &quot;por grupo\n&quot;)&quot;,&quot;cat(&quot;n (con cpc Fleiss)      =&quot;, n_cpc, &quot;por grupo\n&quot;)&quot;,&quot;cat(&quot;n conservador (p = 0.5) =&quot;, n_cons, &quot;por grupo\n&quot;)&quot;,&quot;# BioEstatR: testp(x1, n1, x2, n2, delta = 0.20, potencia = 0.80)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a aria-hidden="true" tabindex="-1"></a>p1<span class="ot">&lt;-</span><span class="fl">0.30</span>; p2<span class="ot">&lt;-</span><span class="fl">0.50</span>; delta<span class="ot">&lt;-</span>p1<span class="sc">-</span>p2</span>
@@ -1443,7 +1443,7 @@ mean difference
 </section>
 <section id="mcnemar-con-testmcnemar-salida-e-interpretación" class="slide level2 center">
 <h2>McNemar con <code>testmcnemar()</code> — salida e interpretación</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;testmcnemar(n = c(38, 15, 31, 82))                     # n = c(n11, n12, n21, n22)&quot;,&quot;testmcnemar(n11 = 38, n12 = 15, n21 = 31, n22 = 82)     # equivalente&quot;,&quot;testmcnemar(pre, post)                                   # con vectores de datos&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -1669,7 +1669,7 @@ Método de Agresti-Min: -0.0952 95%-IC = (-0.1739, -0.0166)</code></pre>
 <p><strong>Suma de rangos positivos <span class="math inline">\(W^+ = 26\)</span></strong>, <strong>suma de rangos negativos <span class="math inline">\(W^- = 10\)</span></strong> (control: <span class="math inline">\(26 + 10 = 36 = \frac{8\cdot9}{2}\)</span> ✓)</p>
 <p>Bajo <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\E[W^+] = \frac{8\cdot9}{4} = 18\)</span>, <span class="math inline">\(\Var(W^+) = \frac{8\cdot9\cdot17}{24} = 51\)</span></p>
 <p><span class="math display">\[Z = \frac{26 - 18}{\sqrt{51}} = 1.12, \qquad P = 2\,P(Z &gt; 1.12) = 0.263\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;x <- c(122, 135, 128, 141, 131, 126, 146, 139)&quot;,&quot;wilcox.test(x, mu = 130, exact = FALSE)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">122</span>, <span class="dv">135</span>, <span class="dv">128</span>, <span class="dv">141</span>, <span class="dv">131</span>, <span class="dv">126</span>, <span class="dv">146</span>, <span class="dv">139</span>)</span>
@@ -1758,7 +1758,7 @@ alternative hypothesis: true location is not equal to 130</code></pre>
 <p><span class="math display">\[U_A = 17 - \frac{5\cdot6}{2} = 2, \qquad U_B = 49 - \frac{6\cdot7}{2} = 28, \qquad U = \min(2, 28) = 2\]</span></p>
 <p>Bajo <span class="math inline">\(H_0\)</span>: <span class="math inline">\(\E[U] = \frac{5\cdot6}{2} = 15\)</span>, <span class="math inline">\(\Var(U) = \frac{5\cdot6\cdot12}{12} = 30\)</span></p>
 <p><span class="math display">\[Z = \frac{2 - 15}{\sqrt{30}} = -2.37, \qquad P = 2\,\Phi(-2.37) = 0.018\]</span></p>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;grupoA <- c(55, 62, 48, 70, 52)&quot;,&quot;grupoB <- c(72, 68, 75, 80, 65, 78)&quot;,&quot;wilcox.test(grupoA, grupoB, exact = FALSE)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a aria-hidden="true" tabindex="-1"></a>grupoA <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">55</span>, <span class="dv">62</span>, <span class="dv">48</span>, <span class="dv">70</span>, <span class="dv">52</span>)</span>
@@ -1826,7 +1826,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </tr>
 </tbody>
 </table>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;y1 <- c(10, 11, 12, 14, 30)&quot;,&quot;y2 <- c(7, 11, 12, 12, 14, 16, 18, 21, 22, 34)&quot;,&quot;testwx(m1 = y1, m2 = y2, par = FALSE)    # Mann-Whitney (independientes)&quot;,&quot;testwx(m1 = y1, m2 = y2, par = TRUE)     # Wilcoxon (pareadas, mismo tamaño)&quot;,&quot;testwx(m = valores, grupos = grupo)      # formato longitudinal&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -1993,7 +1993,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </section>
 <section id="código-del-tema-iv-parte-ii-resumen" class="slide level2 center">
 <h2>Código del Tema IV (Parte II) — Resumen</h2>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;library(BioEstatR)&quot;,&quot;&quot;,&quot;# Dos medias independientes (datos resumidos)&quot;,&quot;testt(m1 = 450, m2 = 380, n1 = 20, n2 = 16, s1 = 89, s2 = 96)&quot;,&quot;&quot;,&quot;# Dos medias independientes (vectores)&quot;,&quot;testt(m1 = g1, m2 = g2)&quot;,&quot;&quot;,&quot;# Dos medias pareadas&quot;,&quot;testt(m1 = antes, m2 = despues, par = TRUE)&quot;,&quot;&quot;,&quot;# Dos proporciones independientes&quot;,&quot;testp(x1 = 45, n1 = 105, x2 = 15, n2 = 119)&quot;,&quot;&quot;,&quot;# Dos proporciones pareadas (McNemar)&quot;,&quot;testmcnemar(n = c(38, 15, 31, 82))&quot;,&quot;&quot;,&quot;# No paramétricos&quot;,&quot;testwx(m1 = y1, m2 = y2, par = FALSE)   # Mann-Whitney&quot;,&quot;testwx(m1 = y1, m2 = y2, par = TRUE)    # Wilcoxon pareado&quot;,&quot;&quot;,&quot;# Fiabilidad y tamaño muestral&quot;,&quot;testt(m1 = 5.5, m2 = 6.1, n1 = 15, n2 = 11, s1 = 1.7, s2 = 1.5,&quot;,&quot;      delta = 0.5, potencia = 0.9)&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(BioEstatR)</span>
@@ -2049,7 +2049,7 @@ alternative hypothesis: true location shift is not equal to 0</code></pre>
 </div>
 </div>
 </div>
-<div class="cell">
+<div class="cell" data-original.code="[&quot;set.seed(123)&quot;,&quot;n1<-15; m1<-4.2; s1<-1.8; n2<-12; m2<-6.8; s2<-2.1&quot;,&quot;gA<-rnorm(n1,m1,s1); gB<-rnorm(n2,m2,s2)&quot;,&quot;par(mfrow=c(1,2), mar=c(4,4,3,1))&quot;,&quot;boxplot(gA, gB, names=c(&quot;Ejercicio&quot;,&quot;Ej.+P.Seca&quot;), col=c(&quot;steelblue&quot;,&quot;seagreen&quot;),&quot;,&quot;        ylab=&quot;EVA-dolor&quot;, ylim=c(0,10), main=paste0(&quot;Δ=&quot;, round(m2-m1,1),&quot; (DMI=2)&quot;))&quot;,&quot;stripchart(list(A=gA,B=gB), method=&quot;jitter&quot;, pch=19, col=&quot;grey40&quot;, add=TRUE, cex=0.7)&quot;,&quot;se<-sqrt(s1^2/n1+s2^2/n2); t_stat<-(m1-m2)/se&quot;,&quot;gl_num<-(s1^2/n1+s2^2/n2)^2&quot;,&quot;gl_den<-(s1^2/n1)^2/(n1-1)+(s2^2/n2)^2/(n2-1)&quot;,&quot;curve(dt(x, gl_num/gl_den), -5, 5, lwd=3, col=&quot;seagreen&quot;,&quot;,&quot;      main=paste0(&quot;Welch: P=&quot;, round(2*pt(-abs(t_stat), gl_num/gl_den),4)),&quot;,&quot;      xlab=&quot;t&quot;, ylab=&quot;Densidad&quot;)&quot;,&quot;abline(v=c(-qt(0.975,gl_num/gl_den), qt(0.975,gl_num/gl_den)), col=&quot;grey&quot;, lty=3)&quot;,&quot;abline(v=t_stat, col=&quot;darkgreen&quot;, lwd=2)&quot;,&quot;par(mfrow=c(1,1))&quot;]">
 <details class="code-fold">
 <summary>Mostrar código R</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>

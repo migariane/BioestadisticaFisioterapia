@@ -43,12 +43,12 @@
 <line x1='390.13' y1='185.76' x2='390.13' y2='192.96' style='stroke-width: 0.75;' />
 <line x1='493.60' y1='185.76' x2='493.60' y2='192.96' style='stroke-width: 0.75;' />
 <line x1='597.07' y1='185.76' x2='597.07' y2='192.96' style='stroke-width: 0.75;' />
-<text x='79.73' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>0</text>
-<text x='183.20' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>1</text>
-<text x='286.67' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>2</text>
-<text x='390.13' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>3</text>
-<text x='493.60' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>4</text>
-<text x='597.07' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='6.67px' lengthAdjust='spacingAndGlyphs'>5</text>
+<text x='79.73' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>0</text>
+<text x='183.20' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>1</text>
+<text x='286.67' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>2</text>
+<text x='390.13' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>3</text>
+<text x='493.60' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>4</text>
+<text x='597.07' y='211.68' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='7.64px' lengthAdjust='spacingAndGlyphs'>5</text>
 <line x1='59.04' y1='181.07' x2='59.04' y2='73.38' style='stroke-width: 0.75;' />
 <line x1='59.04' y1='181.07' x2='51.84' y2='181.07' style='stroke-width: 0.75;' />
 <line x1='59.04' y1='163.12' x2='51.84' y2='163.12' style='stroke-width: 0.75;' />
@@ -57,20 +57,20 @@
 <line x1='59.04' y1='109.27' x2='51.84' y2='109.27' style='stroke-width: 0.75;' />
 <line x1='59.04' y1='91.32' x2='51.84' y2='91.32' style='stroke-width: 0.75;' />
 <line x1='59.04' y1='73.38' x2='51.84' y2='73.38' style='stroke-width: 0.75;' />
-<text transform='translate(41.76,181.07) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.0</text>
-<text transform='translate(41.76,145.17) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.2</text>
-<text transform='translate(41.76,109.27) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.4</text>
-<text transform='translate(41.76,73.38) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='16.67px' lengthAdjust='spacingAndGlyphs'>0.6</text>
+<text transform='translate(41.76,181.07) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='19.09px' lengthAdjust='spacingAndGlyphs'>0.0</text>
+<text transform='translate(41.76,145.17) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='19.09px' lengthAdjust='spacingAndGlyphs'>0.2</text>
+<text transform='translate(41.76,109.27) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='19.09px' lengthAdjust='spacingAndGlyphs'>0.4</text>
+<text transform='translate(41.76,73.38) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='19.09px' lengthAdjust='spacingAndGlyphs'>0.6</text>
 <polygon points='59.04,185.76 617.76,185.76 617.76,59.04 59.04,59.04 ' style='stroke-width: 0.75;' />
-<text x='338.40' y='34.47' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "Liberation Sans";' textLength='251.92px' lengthAdjust='spacingAndGlyphs'>Distribución F de Snedecor — F(5, 6)</text>
-<text x='338.40' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='7.33px' lengthAdjust='spacingAndGlyphs'>F</text>
-<text transform='translate(12.96,122.40) rotate(-90)' text-anchor='middle' style='font-size: 12.00px; font-family: "Liberation Sans";' textLength='50.70px' lengthAdjust='spacingAndGlyphs'>Densidad</text>
+<text x='338.40' y='34.77' text-anchor='middle' style='font-size: 14.40px; font-weight: bold; font-family: "DejaVu Sans";' textLength='297.33px' lengthAdjust='spacingAndGlyphs'>Distribución F de Snedecor — F(5, 6)</text>
+<text x='338.40' y='240.48' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='6.91px' lengthAdjust='spacingAndGlyphs'>F</text>
+<text transform='translate(12.96,122.40) rotate(-90.00)' text-anchor='middle' style='font-size: 12.00px; font-family: "DejaVu Sans";' textLength='56.42px' lengthAdjust='spacingAndGlyphs'>Densidad</text>
 </g>
 <g clip-path='url(#cpNTkuMDR8NjE3Ljc2fDU5LjA0fDE4NS43Ng==)'>
 <line x1='94.56' y1='185.76' x2='94.56' y2='59.04' style='stroke-width: 1.50; stroke: #006400; stroke-dasharray: 8.00,8.00;' />
 <line x1='699.25' y1='185.76' x2='699.25' y2='59.04' style='stroke-width: 1.50; stroke: #006400; stroke-dasharray: 8.00,8.00;' />
-<text x='338.40' y='106.51' text-anchor='middle' style='font-size: 10.80px; font-weight: bold;fill: #006400; font-family: "Liberation Sans";' textLength='71.38px' lengthAdjust='spacingAndGlyphs'>región central</text>
-<text x='338.40' y='119.47' text-anchor='middle' style='font-size: 10.80px; font-weight: bold;fill: #006400; font-family: "Liberation Sans";' textLength='63.56px' lengthAdjust='spacingAndGlyphs'>(aceptación)</text>
+<text x='338.40' y='106.73' text-anchor='middle' style='font-size: 10.80px; font-weight: bold;fill: #006400; font-family: "DejaVu Sans";' textLength='85.86px' lengthAdjust='spacingAndGlyphs'>región central</text>
+<text x='338.40' y='119.69' text-anchor='middle' style='font-size: 10.80px; font-weight: bold;fill: #006400; font-family: "DejaVu Sans";' textLength='76.28px' lengthAdjust='spacingAndGlyphs'>(aceptación)</text>
 </g>
 </g>
 </svg>
